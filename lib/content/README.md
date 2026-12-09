@@ -61,7 +61,7 @@ Do not include `public` in the path.
 Current examples:
 
 ```text
-/images/branding/fudan.png
+/images/branding/FDU_logo.png
 /images/hero/LCMS.svg
 /images/hero/tomatidine.svg
 /images/hero/tomatidine-PEA.svg
@@ -82,7 +82,7 @@ Edit:
 lib/content/home.ts
 ```
 
-The homepage carousel is controlled by `featuredPapers`:
+The homepage Featured Lab Papers section is controlled by `featuredPapers`:
 
 ```ts
 const featuredPapers = [

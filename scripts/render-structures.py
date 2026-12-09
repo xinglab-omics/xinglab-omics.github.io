@@ -1,4 +1,4 @@
-"""Render 2D structures for the homepage quiz and the team's favorite molecules.
+"""Render 2D structures for the team's favorite molecules.
 
 Writes one SVG per molecule to public/images/molecules/<slug>.svg,
 cropped to the drawing so it fills its box on the page.
@@ -22,28 +22,9 @@ from rdkit.Chem import rdDepictor
 from rdkit.Chem.Draw import rdMolDraw2D
 
 MOLECULES = {
-    "creatine": "CN(CC(=O)O)C(=N)N",
-    "lac-phe": "C[C@@H](C(=O)N[C@@H](CC1=CC=CC=C1)C(=O)O)O",
-    "melatonin": "CC(=O)NCCC1=CNC2=C1C=C(C=C2)OC",
-    "taurine": "C(CS(=O)(=O)O)N",
-    "cholesterol": "C[C@H](CCCC(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)O)C)C",
-    "uric-acid": "C12=C(NC(=O)N1)NC(=O)NC2=O",
-    "tmao": "C[N+](C)(C)[O-]",
-    "homocysteine": "C(CS)[C@@H](C(=O)O)N",
-    "resveratrol": "C1=CC(=CC=C1/C=C/C2=CC(=CC(=C2)O)O)O",
-    "quercetin": "C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O)O",
-    "urolithin-a": "C1=CC2=C(C=C1O)C(=O)OC3=C2C=CC(=C3)O",
-    "capsaicin": "CC(C)/C=C/CCCCC(=O)NCC1=CC(=C(C=C1)O)OC",
-    "metformin": "CN(C)C(=N)N=C(N)N",
-    "aspirin": "CC(=O)OC1=CC=CC=C1C(=O)O",
-    "ibuprofen": "CC(C)CC1=CC=C(C=C1)C(C)C(=O)O",
-    "levodopa": "C1=CC(=C(C=C1C[C@@H](C(=O)O)N)O)O",
-    "glucose": "C([C@@H]1[C@H]([C@@H]([C@H](C(O1)O)O)O)O)O",
-    "beta-hydroxybutyrate": "C[C@H](CC(=O)O)O",
-    "alanine": "C[C@@H](C(=O)O)N",
-    "palmitic-acid": "CCCCCCCCCCCCCCCC(=O)O",
     # Team favorite molecules
     "cholesterol-phosphoethanolamine": "C[C@H](CCCC(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)OP(=O)(O)OCCN)C)C",  # CID 24802051
+    "quercetin": "C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O)O",
     "pfbs": "C(C(C(F)(F)S(=O)(=O)O)(F)F)(C(F)(F)F)(F)F",
     "oxytocin": "CC[C@H](C)[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N1)CC2=CC=C(C=C2)O)N)C(=O)N3CCC[C@H]3C(=O)N[C@@H](CC(C)C)C(=O)NCC(=O)N)CC(=O)N)CCC(=O)N",
     "nad": "C1=CC(=C[N+](=C1)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)([O-])OP(=O)(O)OC[C@@H]3[C@H]([C@H]([C@@H](O3)N4C=NC5=C(N=CN=C54)N)O)O)O)O)C(=O)N",
