@@ -33,7 +33,7 @@ export default function HomePage() {
   return (
     <>
       <section
-        className="relative isolate min-h-[60svh] overflow-hidden border-b border-line bg-paper lg:min-h-[62svh]"
+        className="relative isolate min-h-[56svh] overflow-hidden border-b border-line bg-paper lg:min-h-[60svh]"
         data-hero-scroll
       >
         <HeroScrollAnimation />
@@ -47,28 +47,22 @@ export default function HomePage() {
           }}
         />
         {/* Both left copy and right scientific SVG sit inside the exact same max-w-7xl bounds for symmetrical edges */}
-        <div className="relative mx-auto grid min-h-[60svh] max-w-7xl items-center gap-8 px-5 py-10 sm:px-8 lg:min-h-[64svh] lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-10 lg:py-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,560px)]">
+        <div className="relative mx-auto grid min-h-[56svh] max-w-7xl items-center gap-8 px-5 py-12 sm:px-8 lg:min-h-[60svh] lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:gap-6 lg:py-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,600px)] xl:gap-8">
           <div
-            className="min-w-0 will-change-transform"
+            className="min-w-0 will-change-transform lg:pt-6 xl:pt-8"
             style={{
               opacity: "var(--hero-copy-opacity, 1)",
               transform: "translate3d(0, var(--hero-copy-y, 0px), 0)"
             }}
           >
-            <h1 className="space-y-2.5 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl lg:text-5xl">
-              <span className="block whitespace-nowrap">Metabolomics &amp;</span>
-              <span className="block whitespace-nowrap">Xenobiotic Metabolism</span>
-              <span lang="zh-Hans" className="font-cjk block pt-1 text-2xl font-normal tracking-normal text-muted sm:text-3xl">
-                代谢组学与外源物代谢
-              </span>
+            <h1 className="text-[32px] font-semibold leading-[1.08] tracking-[-0.032em] text-ink sm:text-[46px] lg:text-[44px] xl:text-[56px]">
+              <span className="block sm:whitespace-nowrap">Metabolomics &amp;</span>
+              <span className="mt-1 block sm:whitespace-nowrap">Xenobiotic Metabolism</span>
             </h1>
-            <p className="mt-7 max-w-lg text-sm leading-6 text-muted">
+            <p className="mt-12 max-w-[35.5rem] text-base leading-7 text-muted sm:mt-14 sm:text-[17px] sm:leading-[1.68] lg:mt-16 xl:mt-20">
               We aim to map the full landscape of small molecules in our bodies, and understand how food, microbes, and the environment shape them.
             </p>
-            <p lang="zh-Hans" className="font-cjk mt-2.5 max-w-2xl text-sm leading-6 text-muted sm:whitespace-nowrap">
-              我们致力于描绘人体内小分子的完整图谱，揭示食物、微生物与环境如何重塑体内代谢。
-            </p>
-            <p className="mt-14 flex max-w-xl flex-wrap items-center gap-x-3.5 gap-y-2 border-t border-line/90 pt-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-fudan">
+            <p className="mt-6 flex max-w-xl flex-wrap items-center gap-x-3.5 gap-y-2 border-t border-line/90 pt-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-fudan sm:mt-7">
               {heroTags.map((tag, index) => (
                 <span key={tag} className="inline-flex items-center gap-3.5">
                   <span>{tag}</span>
@@ -79,7 +73,7 @@ export default function HomePage() {
           </div>
 
           <div
-            className="hidden origin-center will-change-transform lg:block"
+            className="hidden w-full origin-center justify-self-end will-change-transform lg:block"
             style={{
               opacity: "var(--hero-art-opacity, 1)",
               transform:

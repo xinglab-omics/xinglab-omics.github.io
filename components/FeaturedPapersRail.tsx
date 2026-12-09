@@ -1,9 +1,5 @@
-"use client";
-
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SiteImage } from "@/components/SiteImage";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useAutoAdvance } from "@/lib/use-auto-advance";
 import type { PaperSpotlight, Publication } from "@/lib/content";
 import { staticPageHref, withBasePath } from "@/lib/site-paths";
 
@@ -11,8 +7,6 @@ type FeaturedPapersRailProps = {
   labMemberNames: string[];
   spotlights: PaperSpotlight[];
 };
-
-const AUTO_ROLL_INTERVAL_MS = 6000;
 
 function publicationHref(publication: Publication) {
   if (publication.url) {
@@ -51,192 +45,102 @@ function renderAuthors(publication: Publication, labMemberNames: string[]) {
   });
 }
 
-// Browsers may fetch every lazy image in a horizontal carousel on first load.
-// Keep later figures available to non-scripted browsers and fetch them as they come into view.
-function PaperFigure({ spotlight, first }: { spotlight: PaperSpotlight; first: boolean }) {
-  const frame = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(first);
-
-  useEffect(() => {
-    if (first || !frame.current) return;
-    if (!("IntersectionObserver" in window)) {
-      setVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setVisible(true);
-        observer.disconnect();
-      }
-    }, { rootMargin: "300px 0px" });
-    observer.observe(frame.current);
-    return () => observer.disconnect();
-  }, [first]);
-
-  const description = `Representative figure for ${spotlight.publication.title}`;
-  const image = (
-    <SiteImage
-      src={spotlight.image}
-      alt={description}
-      fetchPriority="low"
-      sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 92vw"
-      className="absolute inset-0 h-full w-full object-contain"
-    />
-  );
-  return (
-    <figure ref={frame} className="relative h-64 overflow-hidden rounded-md bg-paper lg:h-72" aria-label={description}>
-      {visible ? image : <noscript>{image}</noscript>}
-    </figure>
-  );
-}
-
 export function FeaturedPapersRail({ labMemberNames, spotlights }: FeaturedPapersRailProps) {
-  const railRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const hasMultiplePapers = spotlights.length > 1;
-
-  useEffect(() => {
-    const rail = railRef.current;
-
-    if (!rail) {
-      return;
-    }
-
-    const updateScrollState = () => {
-      setActiveIndex(Math.min(spotlights.length - 1, Math.round(rail.scrollLeft / Math.max(rail.clientWidth, 1))));
-    };
-
-    updateScrollState();
-    rail.addEventListener("scroll", updateScrollState, { passive: true });
-    window.addEventListener("resize", updateScrollState);
-
-    return () => {
-      rail.removeEventListener("scroll", updateScrollState);
-      window.removeEventListener("resize", updateScrollState);
-    };
-  }, [spotlights.length]);
-
-  const nextPaper = useCallback(() => {
-    const rail = railRef.current;
-    if (rail) {
-      const nextIndex = (activeIndex + 1) % spotlights.length;
-      rail.scrollTo({ left: nextIndex * rail.clientWidth, behavior: "smooth" });
-    }
-  }, [activeIndex, spotlights.length]);
-  useAutoAdvance(railRef, hasMultiplePapers, AUTO_ROLL_INTERVAL_MS, nextPaper);
-
   if (spotlights.length === 0) {
     return null;
   }
 
-  const scrollToPaper = (index: number) => {
-    const rail = railRef.current;
-
-    if (!rail) {
-      return;
-    }
-
-    rail.scrollTo({
-      left: index * rail.clientWidth,
-      behavior: "smooth"
-    });
-  };
-
-  const scrollByPaper = (direction: -1 | 1) => {
-    const nextIndex = (activeIndex + direction + spotlights.length) % spotlights.length;
-    scrollToPaper(nextIndex);
-  };
+  const gridClass =
+    spotlights.length === 1
+      ? "grid gap-5"
+      : spotlights.length === 3
+        ? "grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+        : "grid gap-5 md:grid-cols-2";
 
   return (
     <section className="mx-auto max-w-7xl px-5 pb-3 pt-6 sm:px-8">
-      <div className="overflow-hidden rounded-lg border border-line bg-white p-5 shadow-sm sm:p-6">
-        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="eyebrow">Featured Lab Papers</p>
-          <div className="flex items-center gap-2">
-            <a
-              href={staticPageHref("/publications")}
-              className="editorial-link group shrink-0"
-            >
-              <span>View all publications</span>
-              <ArrowRight aria-hidden="true" size={14} className="transition group-hover:translate-x-1" />
-            </a>
-          </div>
-        </div>
-
-        <div
-          ref={railRef}
-          className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="eyebrow">Featured Lab Papers</p>
+        <a
+          href={staticPageHref("/publications")}
+          className="editorial-link group shrink-0"
         >
-          {spotlights.map((spotlight, index) => {
-            const publication = spotlight.publication;
+          <span>View all publications</span>
+          <ArrowRight aria-hidden="true" size={14} className="transition group-hover:translate-x-1" />
+        </a>
+      </div>
 
-            return (
-              <article
-                key={`${publication.title}-${index}`}
-                data-paper-card
-                className="min-w-0 basis-full shrink-0 snap-start"
+      <div className={gridClass}>
+        {spotlights.map((spotlight, index) => {
+          const publication = spotlight.publication;
+          const href = withBasePath(publicationHref(publication));
+          const isExternal = href.startsWith("http");
+          const numberLabel = String(index + 1).padStart(2, "0");
+
+          return (
+            <article
+              key={`${publication.title}-${index}`}
+              data-paper-card
+              className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white shadow-sm transition-[border-color,box-shadow] duration-200 ease-out hover:border-fudan/35 hover:shadow-md focus-within:ring-2 focus-within:ring-fudan focus-within:ring-offset-2"
+            >
+              <figure
+                className="relative h-44 overflow-hidden border-b border-line/80 bg-white sm:h-48 lg:h-[220px]"
+                aria-label={`Representative figure for ${publication.title}`}
               >
-                <div className="grid gap-7 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:items-center">
-                  <div className="flex min-w-0 flex-col justify-center">
-                    <h2 className="text-2xl font-semibold tracking-[-0.015em] text-ink">{publication.title}</h2>
-                    <p className="mt-3 text-sm text-muted">
-                      <span className="font-semibold text-fudan">{publication.venue}</span>
-                      <span className="font-semibold text-muted">, {publication.year}</span>
-                    </p>
-                    <p className="mt-4 max-h-24 overflow-hidden text-xs leading-6 text-muted">
-                      {renderAuthors(publication, labMemberNames)}
-                    </p>
-                    <a
-                      href={withBasePath(publicationHref(publication))}
-                      className="editorial-link group mt-5 w-fit"
-                    >
-                      <span>Read paper</span>
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        size={14}
-                        className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      />
-                    </a>
-                  </div>
-                  <PaperFigure spotlight={spotlight} first={index === 0} />
+                <div className="absolute inset-0 p-3 sm:p-3.5">
+                  <SiteImage
+                    src={spotlight.image}
+                    alt={`Representative figure for ${publication.title}`}
+                    fetchPriority="low"
+                    sizes="(min-width: 1280px) 580px, (min-width: 768px) 46vw, 92vw"
+                    className="h-full w-full object-contain transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.015]"
+                  />
                 </div>
-              </article>
-            );
-          })}
-        </div>
-        {hasMultiplePapers ? (
-          <div className="mt-5 flex items-center justify-center gap-3" aria-label="Featured paper controls">
-            <button
-              type="button"
-              aria-label="Show previous featured paper"
-              onClick={() => scrollByPaper(-1)}
-              className="inline-flex size-8 items-center justify-center rounded-full border border-line bg-paper text-ink transition hover:border-fudan hover:text-fudan"
-            >
-              <ArrowLeft aria-hidden="true" size={15} />
-            </button>
-            <div className="flex items-center gap-2" aria-label="Featured paper position">
-              {spotlights.map((spotlight, index) => (
-                <button
-                  key={`${spotlight.publication.title}-dot`}
-                  type="button"
-                  aria-label={`Show featured paper ${index + 1}`}
-                  onClick={() => scrollToPaper(index)}
-                  className={`size-2.5 rounded-full transition ${
-                    index === activeIndex ? "bg-fudan" : "bg-line hover:bg-muted"
-                  }`}
-                />
-              ))}
-            </div>
-            <button
-              type="button"
-              aria-label="Show next featured paper"
-              onClick={() => scrollByPaper(1)}
-              className="inline-flex size-8 items-center justify-center rounded-full border border-line bg-paper text-ink transition hover:border-fudan hover:text-fudan"
-            >
-              <ArrowRight aria-hidden="true" size={15} />
-            </button>
-          </div>
-        ) : null}
+              </figure>
+
+              <div className="flex flex-1 flex-col p-4 sm:p-5">
+                <div className="flex items-center gap-3">
+                  <span className="shrink-0 text-xs font-semibold tabular-nums tracking-[0.08em] text-fudan">
+                    {numberLabel}
+                  </span>
+                  <span aria-hidden="true" className="h-px flex-1 bg-line" />
+                  <p className="shrink-0 text-xs font-semibold">
+                    <span className="text-fudan">{publication.venue}</span>
+                    <span className="tabular-nums text-muted">, {publication.year}</span>
+                  </p>
+                </div>
+
+                <h2 className="mt-2.5 text-lg font-semibold leading-snug tracking-[-0.015em] text-ink transition-colors duration-200 group-hover:text-fudan">
+                  <a
+                    href={href}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noreferrer" : undefined}
+                    className="after:absolute after:inset-0 focus-visible:outline-none"
+                  >
+                    {publication.title}
+                  </a>
+                </h2>
+
+                <p className="mt-2 line-clamp-2 text-xs leading-5 text-muted">
+                  {renderAuthors(publication, labMemberNames)}
+                </p>
+
+                <div className="mt-auto pt-3.5">
+                  <span
+                    aria-hidden="true"
+                    className="editorial-link inline-flex items-center gap-1.5"
+                  >
+                    <span>Read paper</span>
+                    <ArrowUpRight
+                      size={14}
+                      className="transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </span>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
