@@ -2,6 +2,17 @@ import type { Publication } from "./types";
 
 export const publications: Publication[] = [
   {
+    title: "Combinatorial Steroid and Drug Metabolism Hidden in Plain Sight",
+    authors:
+      "Julius Agongo, Subhaskar R. Panga, Shipei Xing, Vincent Charron-Lamoureux, Harsha Gouda, Simpa K. Yeboah, Robert N. Devine, Yasin El Abiead, Megan R. Nelson, Abubaker Patan, Marvic Carrillo Terrazas, Kine Eide Kvitne, Jeong In Seo, Prajit Rajkumar, Sadie Giddings, Helena Mannochio-Russo, Jasmine Zemlin, Ipsita Mohanty, Marta Sala-Climent, Simone Zuffa, Zhewen Hu, Victoria Deleray, Haoqi Nina Zhao, Andres Mauricio Caraballo-Rodriguez, Crystal X. Wang, Claire E. Williams, Candace L. Williams, Wilhan D. Gonçalves Nunes, Kathleen Dorrestein, Jennifer Cao, Isabelle Shepherd, Rachel Bock, Rocio Paz-Gonzalez, Nathaniel Roethler, Adrian Jinich, Lindsey A. Burnett, Jeremy Carver, Christopher K. Arnatt, Iain A. Murray, Rob Knight, Monica Guma, Lee R. Hagey, Gary H. Perdew, Nuno Bandeira, Mingxun Wang, Hiutung Chu, Dionicio Siegel, Pieter C. Dorrestein",
+    venue: "Journal of the American Chemical Society",
+    year: 2026,
+    url: "https://doi.org/10.1021/jacs.6c18000",
+    correspondingAuthors: ["Pieter C. Dorrestein"],
+    preprint: false,
+    highlighted: false
+  },
+  {
     title: "plantMASST: a community-driven chemotaxonomic digitization of plants",
     authors:
       "Helena Mannochio-Russo, Xiaofeng Wang, Paulo Wender P. Gomes, Wilhan Donizete Gonçalves Nunes, Robin Schmid, Simone Zuffa, Luis Quiros-Guerrero, Tito Damiani, Wenjie Li, Derrick A. Ousley, Jordan A. Hungerford, Lisa S. Mydy, Clarissa Huisman, Matthew D. McConnachie, Hanyu Su, Gabrielle May, Yasin El Abiead, Andrés Mauricio Caraballo-Rodríguez, Haoqi Nina Zhao, Heejung Yang, Shipei Xing, Jehad Almaliti, Yahia Z. Tabaza, Jayden M. Roseberry, Deyvis-Dante Solis-Gozar, Harsha Gouda, Abubaker Patan, Julius Agongo, Vincent Charron-Lamoureux, Desnor Nicole Chigumba, Khadija Shafiq, Kali M. McDonough, Brian Edward Sedio, Jonathan A. Myers, Pierre-Marie Allard, Thomas V. Harwood, Giselle Tamayo-Castillo, Kyo Bin Kang, Emmanuel Defossez, Hector H. F. Koolen, Milton Nascimento da Silva, Consuelo Yumiko Yoshioka e Silva, Sergio Rasmann, Tom W. N. Walker, Gaëtan Glauser, José Miguel Chaves-Fallas, Bruno David, Hyunwoo Kim, Kyuhyeong Lee, Myeong Ji Kim, Won Jun Choi, Young-Sam Keum, Emilly J. S. P. de Lima, Lívia Soman de Medeiros, Giovana Anceski Bataglion, Emmanoel Vilaça Costa, Felipe Moura Araujo da Silva, Alice Rhelly V. Carvalho, José Diogo Evangelista Reis, Sônia das Graças Santa Rosa Pamplona, Eunah Jeong, Kyungha Lee, Geum Jin Kim, Yun-Seo Kil, Joo-Won Nam, Hyukjae Choi, Yoo Kyong Han, Si Young Park, Ki Yong Lee, Changling Hu, Yilun Dong, Shengmin Sang, Colin R. Morrison, Ricardo Moreira Borges, Andrew Magno Teixeira, Seo Yoon Lee, Bum Soo Lee, Se Yun Jeong, Ki Hyun Kim, Adriano Rutz, Arnaud Gaudry, Edouard Brülhart, Iris F. Kappers, Rumyana Karlova, Mara Meisenburg, Roland Berdaguer, J. Sebastián Tello, David Henderson, Rafael Felipe de Almeida, Anelize Bauermeister, Alan Cesar Pilon, Norberto Peporine Lopes, Luís Guilherme Pereira Feitosa, Marcelino Santos do Rosário, Kateřina Kučerová, Lúcia G. Lohmann, Vanderlan da Silva Bolzani, Paul E. Abraham, Leslie Eugenia Cayola, S. Joseph Wright, David N. Allen, Kristina J. Anderson-Teixeira, Jennifer L. Baltzer, James A. Lutz, Sean M. McMahon, Geoffrey Parker, John D. Parker, Trent R. Northen, Benjamin P. Bowen, Tomáš Pluskal, Justin J. J. van der Hooft, Jeremy J. Carver, Nuno Bandeira, Benjamin S. Pullman, Jing-Ke Weng, Jean-Luc Wolfender, Mingxun Wang, Pieter C. Dorrestein, Roland D. Kersten",
@@ -22,17 +33,6 @@ export const publications: Publication[] = [
     url: "https://www.nature.com/articles/s41592-026-03186-8",
     correspondingAuthors: ["Mingxun Wang", "Pieter C. Dorrestein"],
     preprint: false,
-    highlighted: false
-  },
-  {
-    title: "Alkamines reveal a hidden layer of steroid and drug metabolism",
-    authors:
-      "Julius Agongo, Subhaskar R Panga, Shipei Xing, Vincent Charron-Lamoureux, Harsha Gouda, Yasin El Abiead, Megan R Nelson, Abubaker Patan, Marvic Carrillo Terrazas, Kine Eide Kvitne, Jeong In Seo, Prajit Rajkumar, Sadie Giddings, Helena Mannochio-Russo, Jasmine Zemlin, Ipsita Mohanty, Marta Sala-Climent, Zhewen Hu, Victoria Delaray, Simpa K Yeboah, Haoqi Nina Zhao, Andrés M Caraballo-Rodríguez, Claire E Williams, Candace L Williams, Wilhan D Gonçalves Nunes, Kathleen Dorrestein, Jennifer Cao, Isabelle Shepherd, Rachel Bock, Nathaniel Roethler, Adrian Jinich, Lindsey A Burnett, Jeremy Carver, Robert N Devine, Christopher K Arnatt, Iain A Murray, Rob Knight, Monica Guma, Lee R Hagey, Gary Perdew, Nuno Bandeira, Mingxun Wang, Hiutung Chu, Dionicio Siegel, Pieter C. Dorrestein",
-    venue: "bioRxiv",
-    year: 2026,
-    url: "https://www.biorxiv.org/content/10.64898/2026.05.13.724743v1",
-    correspondingAuthors: ["Pieter C. Dorrestein"],
-    preprint: true,
     highlighted: false
   },
   {
