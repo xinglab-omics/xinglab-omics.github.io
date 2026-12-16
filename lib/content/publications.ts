@@ -2,6 +2,17 @@ import type { Publication } from "./types";
 
 export const publications: Publication[] = [
   {
+    title: "FoodScribe: a semantic framework for nutrient estimation from free-text dietary records",
+    authors:
+      "Harsha Gouda, Marta Sala-Climent, Julius Agongo, Sayli P. Gaikwad, Annie Nattakom, Haoqi Nina Zhao, Shipei Xing, Brigid S. Boland, Tiffany Holt, Monica Guma, Pieter C. Dorrestein",
+    venue: "npj Science of Food",
+    year: 2026,
+    url: "https://doi.org/10.1038/s41538-026-01355-9",
+    correspondingAuthors: ["Harsha Gouda", "Pieter C. Dorrestein"],
+    preprint: false,
+    highlighted: false
+  },
+  {
     title: "Combinatorial Steroid and Drug Metabolism Hidden in Plain Sight",
     authors:
       "Julius Agongo, Subhaskar R. Panga, Shipei Xing, Vincent Charron-Lamoureux, Harsha Gouda, Simpa K. Yeboah, Robert N. Devine, Yasin El Abiead, Megan R. Nelson, Abubaker Patan, Marvic Carrillo Terrazas, Kine Eide Kvitne, Jeong In Seo, Prajit Rajkumar, Sadie Giddings, Helena Mannochio-Russo, Jasmine Zemlin, Ipsita Mohanty, Marta Sala-Climent, Simone Zuffa, Zhewen Hu, Victoria Deleray, Haoqi Nina Zhao, Andres Mauricio Caraballo-Rodriguez, Crystal X. Wang, Claire E. Williams, Candace L. Williams, Wilhan D. Gonçalves Nunes, Kathleen Dorrestein, Jennifer Cao, Isabelle Shepherd, Rachel Bock, Rocio Paz-Gonzalez, Nathaniel Roethler, Adrian Jinich, Lindsey A. Burnett, Jeremy Carver, Christopher K. Arnatt, Iain A. Murray, Rob Knight, Monica Guma, Lee R. Hagey, Gary H. Perdew, Nuno Bandeira, Mingxun Wang, Hiutung Chu, Dionicio Siegel, Pieter C. Dorrestein",
