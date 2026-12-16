@@ -74,9 +74,9 @@ function ChildLinks({ items, pathname, mobile = false }: {
 
 export function SiteHeader({ pathname }: { pathname: string }) {
   return (
-    <header className="sticky top-0 z-50 border-b border-line/90 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a href={staticPageHref("/")} className="flex min-w-0 items-center gap-2.5 sm:gap-3.5" aria-label="Xing Lab home">
+    <header className="sticky top-0 z-50 border-b border-line bg-white/[0.92] backdrop-blur-md">
+      <div className="page-shell flex h-[76px] items-center justify-between gap-4">
+        <a href={staticPageHref("/")} className="flex shrink-0 items-center gap-2.5 xl:gap-3.5" aria-label="Xing Lab home">
           <span className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <img
               src={labMarkSrc}
@@ -106,17 +106,17 @@ export function SiteHeader({ pathname }: { pathname: string }) {
           />
         </a>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label="Primary navigation">
           {navigation.map((item, index) => {
             const active = isActiveItem(pathname, item);
             const isJoinItem = item.href === "/contact" || index === navigation.length - 1;
 
             return (
               <Fragment key={item.label}>
-                {isJoinItem ? <span aria-hidden="true" className="mx-2 h-4 w-px bg-line" /> : null}
+                {isJoinItem ? <span aria-hidden="true" className="mx-1.5 h-4 w-px bg-line xl:mx-2" /> : null}
                 <div
                   data-active={active ? "true" : undefined}
-                  className={`desktop-nav-item nav-underline relative flex items-center text-[11px] font-semibold tracking-[0.08em] transition ${
+                  className={`desktop-nav-item nav-underline relative flex shrink-0 items-center whitespace-nowrap text-[11px] font-medium tracking-[0.065em] transition-colors xl:text-[11.5px] xl:tracking-[0.075em] ${
                     active
                       ? "text-fudan"
                       : isJoinItem
@@ -128,7 +128,7 @@ export function SiteHeader({ pathname }: { pathname: string }) {
                     <a
                       href={staticPageHref(item.href)}
                       aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
-                      className={`py-2 pl-3 ${item.children ? "pr-1" : "pr-3"}`}
+                      className={`whitespace-nowrap py-2 pl-2 xl:pl-3 ${item.children ? "pr-1" : "pr-2 xl:pr-3"}`}
                     >
                       {item.label}
                     </a>
@@ -137,7 +137,7 @@ export function SiteHeader({ pathname }: { pathname: string }) {
                     <details name="desktop-navigation">
                       <summary
                         aria-label={item.href ? `More ${item.label.toLowerCase()} links` : undefined}
-                        className={`flex cursor-pointer list-none items-center gap-1 py-2 pr-3 [&::-webkit-details-marker]:hidden ${item.href ? "pl-0.5" : "pl-3"}`}
+                        className={`flex cursor-pointer list-none items-center gap-1 whitespace-nowrap py-2 pr-2 xl:pr-3 [&::-webkit-details-marker]:hidden ${item.href ? "pl-0.5" : "pl-2 xl:pl-3"}`}
                       >
                         {!item.href && item.label}
                         <ChevronDown aria-hidden="true" size={13} />
@@ -162,8 +162,8 @@ export function SiteHeader({ pathname }: { pathname: string }) {
             <span className="sr-only group-open/mobile:hidden">Open navigation</span>
             <span className="sr-only hidden group-open/mobile:block">Close navigation</span>
           </summary>
-          <nav className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line bg-paper px-5 py-4 shadow-sm" aria-label="Mobile navigation">
-            <div className="mx-auto grid max-w-7xl gap-2">
+          <nav className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-line bg-paper py-4 shadow-sm" aria-label="Mobile navigation">
+            <div className="page-shell grid gap-2">
               {navigation.map((item) => {
                 const titleClass = `rounded-md px-3 py-3 text-sm font-semibold ${isActiveItem(pathname, item) ? "bg-fudan text-white" : "bg-white text-ink"}`;
                 return (

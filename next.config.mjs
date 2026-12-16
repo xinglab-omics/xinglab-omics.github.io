@@ -9,7 +9,7 @@ const nextConfig = {
   experimental: {
     inlineCss: true, // App Router
     // Next's Pages Router loads the Critters API, provided by the maintained Beasties fork.
-    optimizeCss: { inlineThreshold: 48 * 1024 }
+    optimizeCss: process.env.NODE_ENV === "production" && { inlineThreshold: 48 * 1024 }
   },
   images: {
     unoptimized: true,

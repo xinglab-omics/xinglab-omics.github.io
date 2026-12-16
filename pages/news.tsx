@@ -36,15 +36,15 @@ export default function NewsPage() {
         description="News from the lab, including openings, publications, conferences, awards, and activities."
       />
 
-      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 lg:grid-cols-[120px_minmax(0,1fr)] lg:py-12">
+      <section className="reading-shell grid gap-8 py-10 lg:grid-cols-[130px_minmax(0,1fr)] lg:gap-10 lg:py-12">
         <aside className="min-w-0 lg:sticky lg:top-28 lg:h-fit">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Jump to</p>
+          <p className="text-xs font-medium text-muted">Jump to</p>
           <nav aria-label="News years" className="mt-3 flex min-w-0 flex-wrap gap-2 lg:grid lg:gap-2">
             {newsYears.map((year) => (
               <a
                 key={year}
                 href={`#year-${year}`}
-                className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold tabular-nums text-muted transition hover:border-fudan hover:text-fudan lg:text-center"
+                className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium tabular-nums text-muted transition hover:border-fudan hover:text-fudan lg:text-center"
               >
                 {year}
               </a>
@@ -75,8 +75,8 @@ export default function NewsPage() {
                       <article
                         id={newsItemId(item)}
                         key={`${item.date}-${item.title}`}
-                        className={`scroll-mt-28 overflow-hidden rounded-lg border border-line bg-white shadow-sm ${
-                          hasSideImage ? "grid gap-0 md:grid-cols-[220px_minmax(0,1fr)]" : ""
+                        className={`scroll-mt-28 overflow-hidden rounded-xl border border-line bg-white ${
+                          hasSideImage ? "grid gap-0 md:grid-cols-[240px_minmax(0,1fr)]" : ""
                         }`}
                       >
                         {image && item.imageVariant !== "side" ? (
@@ -105,19 +105,21 @@ export default function NewsPage() {
                           </div>
                         ) : null}
 
-                        <div className="p-6">
+                        <div className="p-6 sm:p-7">
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
-                            <p className="eyebrow">
+                            <p className="text-xs font-medium text-fudan">
                               {item.category}
                             </p>
                             <time className="text-xs font-medium tabular-nums text-muted" dateTime={item.date}>
                               {item.dateLabel ?? formatDate(item.date)}
                             </time>
                           </div>
-                          <h3 className="mt-2 text-xl font-semibold tracking-[-0.015em] text-ink sm:text-2xl">
+                          <h3 className="display-title mt-2 text-[1.45rem] font-normal leading-snug tracking-[-0.016em] text-ink sm:text-[1.65rem]">
                             {item.title}
                           </h3>
-                          <p className="mt-3 text-sm leading-7 text-muted">{item.summary}</p>
+                          <p className="mt-3 text-[15px] leading-[1.72] text-muted [text-wrap:pretty]">
+                            {item.summary}
+                          </p>
                           {item.link ? (
                             <a
                               href={isExternalLink ? item.link : staticPageHref(item.link)}

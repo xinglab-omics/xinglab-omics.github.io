@@ -101,18 +101,18 @@ function OpenPosition({ member }: { member: Member }) {
         </div>
       </div>
       <div className="flex min-w-0 flex-col items-center text-center sm:items-start sm:text-left">
-        <h3 className="text-2xl font-semibold tracking-normal text-ink">{member.name}</h3>
+        <h3 className="display-title text-[1.55rem] font-normal tracking-[-0.015em] text-ink">{member.name}</h3>
         {member.role ? (
-          <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[color-mix(in_srgb,var(--color-fudan)_9%,white)] px-2.5 py-1 text-xs font-semibold text-fudan">
+          <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[color-mix(in_srgb,var(--color-fudan)_9%,white)] px-2.5 py-1 text-xs font-medium text-fudan">
             <span className="size-1.5 animate-pulse rounded-full bg-fudan" aria-hidden="true" />
             {member.role}
           </p>
         ) : null}
-        {member.bio ? <p className="mt-3 text-sm leading-6 text-muted">{member.bio}</p> : null}
+        {member.bio ? <p className="mt-3 max-w-[46ch] text-sm leading-6 text-muted">{member.bio}</p> : null}
         {link ? (
           <a
             href={staticPageHref(link.href)}
-            className="mt-4 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-fudan bg-fudan px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[color-mix(in_srgb,var(--color-fudan)_85%,black)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fudan"
+            className="action-pill mt-4 px-4 py-2 text-xs"
           >
             {link.label}
             <ArrowRight aria-hidden="true" size={14} />
@@ -138,7 +138,7 @@ function MemberProfile({ member, previews, compact = false }: { member: Member; 
           member.careerSummary?.length || compact ? "" : "lg:col-span-2"
         }`}
       >
-        <h3 className="text-2xl font-semibold tracking-[-0.015em] text-ink">
+        <h3 className="display-title text-[1.55rem] font-normal tracking-[-0.015em] text-ink">
           {member.name}
           {member.chineseName ? (
             <span lang="zh-Hans" className="font-cjk ml-3 text-lg font-normal text-muted">
@@ -194,17 +194,19 @@ export default function MembersPage({ previews }: { previews: MoleculePreviews }
         description="We aim to build a diverse group of researchers working across metabolomics/exposomics, computation, and biochemistry."
       />
 
-      <section className="mx-auto max-w-7xl px-5 pb-12 pt-8 sm:px-8 lg:pb-16 lg:pt-10">
-        <div className="grid gap-12">
+      <section className="reading-shell pb-16 pt-10 lg:pb-20 lg:pt-12">
+        <div className="grid gap-14">
           {members
             .filter((member) => member.group === "Principal Investigator")
             .map((member) => (
               <section key={member.name}>
                 <div className="flex items-center gap-4">
-                  <h2 className="shrink-0 text-2xl font-semibold tracking-[-0.015em] text-ink">Principal Investigator</h2>
+                  <h2 className="display-title shrink-0 text-[1.65rem] font-normal tracking-[-0.018em] text-ink">
+                    Principal Investigator
+                  </h2>
                   <span className="h-px flex-1 bg-line" />
                 </div>
-                <div className="mt-6 w-full max-w-5xl">
+                <div className="mt-7 w-full max-w-5xl">
                   <MemberProfile member={member} previews={previews} />
                 </div>
               </section>
@@ -221,10 +223,12 @@ export default function MembersPage({ previews }: { previews: MoleculePreviews }
             return (
               <section key={group}>
                 <div className="flex items-center gap-4">
-                  <h2 className="shrink-0 text-2xl font-semibold tracking-[-0.015em] text-ink">{group}</h2>
+                  <h2 className="display-title shrink-0 text-[1.65rem] font-normal tracking-[-0.018em] text-ink">
+                    {group}
+                  </h2>
                   <span className="h-px flex-1 bg-line" />
                 </div>
-                <div className={`mt-6 grid gap-10 ${isStudentGroup ? "lg:grid-cols-2" : ""}`}>
+                <div className={`mt-7 grid gap-10 lg:gap-12 ${isStudentGroup ? "lg:grid-cols-2" : ""}`}>
                   {groupMembers.map((member, index) =>
                     member.isOpenPosition ? (
                       <OpenPosition key={`${member.group}-${member.name}-${index}`} member={member} />

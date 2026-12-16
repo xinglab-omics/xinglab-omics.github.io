@@ -63,7 +63,7 @@ Common non-content files:
 | --- | --- |
 | `app/globals.css` | Main theme colors, including `--color-paper`, `--color-fudan`, and background color options |
 | `app/page.tsx` | Homepage section order and major layout |
-| `components/HeroVisual.tsx` | Hero SVG/network illustration, hero icons, node colors, and artwork position |
+| `components/HeroArtwork.tsx` | Homepage hero watercolor constellation artwork and subtle motion layer |
 | `components/HeroScrollAnimation.tsx` | Scroll-driven hero animation settings |
 | `components/FeaturedPapersRail.tsx` | Homepage featured paper carousel layout |
 | `components/NewsTicker.tsx` | Homepage latest-news ticker layout |

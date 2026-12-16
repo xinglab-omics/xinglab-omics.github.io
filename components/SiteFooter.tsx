@@ -4,8 +4,8 @@ import { labMarkSrc, staticPageHref } from "@/lib/site-paths";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t-2 border-fudan bg-[#1a2220] text-white/80">
-      <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+    <footer className="border-t-2 border-fudan bg-[#161c1a] text-white/80">
+      <div className="page-shell py-10 lg:py-12">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
             <img
@@ -45,7 +45,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-[11px] text-white/50">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-xs text-white/55">
           <p>© {new Date().getFullYear()} Xing Lab, Fudan University. All rights reserved.</p>
           <div className="flex items-center gap-5">
             <a href={staticPageHref("/research")} className="transition hover:text-white">

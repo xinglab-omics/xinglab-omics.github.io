@@ -106,8 +106,8 @@ function GuideBlocks({ blocks }: { blocks?: GuideSection["blocks"] }) {
   return (
     <div className="mt-4 grid gap-3.5">
       {blocks.map((block) => (
-        <section key={block.title} className="rounded-lg border border-line bg-white p-4 shadow-sm sm:p-5">
-          <h3 className="text-base font-semibold text-ink">{block.title}</h3>
+        <section key={block.title} className="rounded-xl border border-line bg-white p-5 sm:p-6">
+          <h3 className="text-base font-medium text-ink">{block.title}</h3>
           {block.body ? (
             <p className="mt-2 text-sm leading-6 text-muted">
               <GuideTextInline value={block.body} keyPrefix={`${block.title}-body`} />
@@ -146,11 +146,11 @@ function GuideResources({ resources }: { resources?: GuideSection["resources"] }
         <section
           key={resource.id}
           id={resource.id}
-          className="scroll-mt-28 rounded-lg border border-line bg-white p-4 shadow-sm sm:p-5"
+          className="scroll-mt-28 rounded-xl border border-line bg-white p-5 sm:p-6"
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0">
-              <h3 className="flex items-center gap-2 text-base font-semibold text-ink">
+              <h3 className="flex items-center gap-2 text-base font-medium text-ink">
                 <FileText aria-hidden="true" className="size-4 shrink-0 text-fudan" />
                 {resource.title}
               </h3>
@@ -164,7 +164,7 @@ function GuideResources({ resources }: { resources?: GuideSection["resources"] }
               <a
                 href={resource.href.startsWith("/") ? withBasePath(resource.href) : resource.href}
                 download={resource.href.startsWith("/") ? true : undefined}
-                className="inline-flex shrink-0 items-center justify-center rounded-full bg-fudan px-4 py-2 text-xs font-semibold text-white transition hover:bg-ink"
+                className="action-pill shrink-0 px-4 py-2 text-xs"
               >
                 {resource.actionLabel ?? "Download"}
               </a>
@@ -197,7 +197,7 @@ function GuideSectionView({
         </div>
       ) : null}
       <h2
-        className={`${numberLabel ? "mt-2.5" : ""} text-2xl font-semibold tracking-[-0.015em] text-ink sm:text-[26px]`}
+        className={`${numberLabel ? "mt-2.5" : ""} display-title text-[1.6rem] font-normal tracking-[-0.018em] text-ink sm:text-[1.8rem]`}
       >
         {section.title}
       </h2>
@@ -236,9 +236,9 @@ export function GuidePageClient({ content = guideContent }: { content?: GuideCon
         }
       />
 
-      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:py-12">
+      <section className="reading-shell grid gap-8 py-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12 lg:py-12">
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <nav className="rounded-lg border border-line bg-white p-4 shadow-sm" aria-label={guide.tocTitle}>
+          <nav className="rounded-xl border border-line bg-white p-5" aria-label={guide.tocTitle}>
             <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink">
               <BookOpen aria-hidden="true" className="size-4 text-fudan" />
               {guide.tocTitle}
@@ -270,9 +270,9 @@ export function GuidePageClient({ content = guideContent }: { content?: GuideCon
           </nav>
         </aside>
 
-        <article className="grid gap-8">
+        <article className="grid max-w-[46rem] gap-10">
           {guide.notice ? (
-            <aside className="rounded-lg border border-line bg-paper px-4 py-3 text-sm leading-6 text-muted">
+            <aside className="rounded-xl border border-line bg-alabaster px-5 py-3.5 text-sm leading-6 text-muted">
               <GuideTextInline value={guide.notice} keyPrefix="guide-notice" />
             </aside>
           ) : null}

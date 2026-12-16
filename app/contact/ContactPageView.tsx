@@ -85,24 +85,22 @@ export function ContactPageView({ content, copy }: ContactPageViewProps) {
         action={<LanguageToggle isChinese={isChinese} href={copy.alternateHref} />}
       />
 
-      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:py-12">
-        <article className="rounded-lg border border-line bg-white p-6 shadow-sm sm:p-8">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold tabular-nums tracking-[0.08em] text-fudan">01</span>
-            <span className="h-px flex-1 bg-line" />
-          </div>
-          <h2 className="mt-3.5 text-xl font-semibold tracking-[-0.015em] text-ink sm:text-2xl">{copy.applyTitle}</h2>
-          <p className="mt-3 text-sm leading-7 text-muted sm:text-base sm:leading-7">
+      <section className="reading-shell grid gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_350px] lg:items-start lg:gap-10 lg:py-12">
+        <article className="rounded-xl border border-line bg-white p-6 sm:p-8 lg:p-9">
+          <h2 className="display-title border-b border-line pb-3.5 text-[1.55rem] font-normal tracking-[-0.018em] text-ink sm:text-[1.75rem]">
+            {copy.applyTitle}
+          </h2>
+          <p className="mt-4 text-sm leading-7 text-muted sm:text-[15.5px] sm:leading-[1.74] [text-wrap:pretty]">
             {introBeforeEmail}
-            <a href={mailtoHref} className="font-semibold text-fudan transition hover:text-ink">
+            <a href={mailtoHref} className="font-medium text-fudan transition hover:text-ink">
               {content.email}
             </a>
             {introAfterEmail}
           </p>
 
-          <div className="mt-5 rounded-md border border-line bg-paper px-4 py-3.5">
+          <div className="mt-6 rounded-xl border border-line bg-alabaster px-5 py-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="eyebrow">{copy.subjectLabel}</p>
+              <p className="text-xs font-medium text-fudan">{copy.subjectLabel}</p>
               <button
                 id="copy-subject-format"
                 type="button"
@@ -130,13 +128,11 @@ export function ContactPageView({ content, copy }: ContactPageViewProps) {
             </ul>
           </div>
 
-          <div className="mt-8 border-t border-line pt-7">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-semibold tabular-nums tracking-[0.08em] text-fudan">02</span>
-              <span className="h-px flex-1 bg-line" />
-            </div>
-            <h2 className="mt-3.5 text-xl font-semibold tracking-[-0.015em] text-ink">{copy.roleNotesTitle}</h2>
-            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+          <div className="mt-9 border-t border-line pt-7">
+            <h2 className="display-title text-[1.45rem] font-normal tracking-[-0.018em] text-ink sm:text-[1.6rem]">
+              {copy.roleNotesTitle}
+            </h2>
+            <div className="mt-5 grid gap-6 sm:grid-cols-2">
               {content.roleNotes.map((item) => (
                 <section key={item.role} className="border-l-2 border-line pl-4">
                   <h3 className="text-sm font-semibold text-ink">{item.role}</h3>
@@ -147,14 +143,14 @@ export function ContactPageView({ content, copy }: ContactPageViewProps) {
           </div>
         </article>
 
-        <aside className="grid gap-5 lg:sticky lg:top-28">
-          <section className="rounded-lg border border-line bg-white p-6 shadow-sm">
-            <p className="eyebrow">{copy.contactTitle}</p>
+        <aside className="grid gap-6 lg:sticky lg:top-28">
+          <section className="rounded-xl border border-line bg-white p-6">
+            <h2 className="display-title text-[1.3rem] font-normal tracking-[-0.015em] text-ink">{copy.contactTitle}</h2>
             <div className="mt-5 grid gap-4 text-sm leading-6 text-muted">
               <div className="flex gap-3">
                 <Mail aria-hidden="true" className="mt-1 size-4 shrink-0 text-fudan" />
                 <div className="min-w-0">
-                  <p className="font-semibold text-ink">{copy.emailLabel}</p>
+                  <p className="font-medium text-ink">{copy.emailLabel}</p>
                   <a
                     href={`mailto:${content.email}`}
                     className="break-all font-medium text-fudan transition hover:text-ink"
@@ -166,7 +162,7 @@ export function ContactPageView({ content, copy }: ContactPageViewProps) {
               <div className="flex gap-3">
                 <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0 text-fudan" />
                 <div className="min-w-0">
-                  <p className="font-semibold text-ink">{copy.locationLabel}</p>
+                  <p className="font-medium text-ink">{copy.locationLabel}</p>
                   <p>{content.institution}</p>
                   <p>{content.address}</p>
                 </div>
@@ -174,15 +170,15 @@ export function ContactPageView({ content, copy }: ContactPageViewProps) {
             </div>
             <a
               href={mailtoHref}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-fudan bg-fudan px-4 py-2.5 text-xs font-semibold text-white transition hover:border-ink hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fudan"
+              className="action-pill mt-6 w-full"
             >
               <Mail aria-hidden="true" size={14} />
               {copy.emailCtaLabel}
             </a>
           </section>
 
-          <section className="rounded-lg border border-line bg-white p-6 shadow-sm">
-            <p className="eyebrow">{copy.exploreTitle}</p>
+          <section className="rounded-xl border border-line bg-white p-6">
+            <h2 className="display-title text-[1.3rem] font-normal tracking-[-0.015em] text-ink">{copy.exploreTitle}</h2>
             <p className="mt-2.5 text-sm leading-6 text-muted">{copy.exploreDescription}</p>
             <nav className="mt-4 divide-y divide-line border-t border-line">
               {copy.exploreLinks.map((link) => (

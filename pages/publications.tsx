@@ -205,14 +205,14 @@ export default function PublicationsPage() {
         }
       />
 
-      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 lg:grid-cols-[120px_minmax(0,1fr)] lg:py-12">
+      <section className="reading-shell grid gap-8 py-10 lg:grid-cols-[130px_minmax(0,1fr)] lg:gap-10 lg:py-12">
         <aside className="min-w-0 lg:sticky lg:top-28 lg:h-fit">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Jump to</p>
+          <p className="text-xs font-medium text-muted">Jump to</p>
           <nav className="mt-3 flex min-w-0 flex-wrap gap-2 lg:grid lg:gap-2">
             {highlightedPublications.length > 0 ? (
               <a
                 href="#highlighted"
-                className="rounded-full border border-fudan bg-fudan px-4 py-2 text-sm font-semibold text-white transition hover:border-ink hover:bg-ink lg:text-center"
+                className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-fudan lg:text-center"
               >
                 Highlighted
               </a>
@@ -221,7 +221,7 @@ export default function PublicationsPage() {
               <a
                 key={year}
                 href={`#year-${year}`}
-                className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-muted transition hover:border-fudan hover:text-fudan lg:text-center"
+                className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium tabular-nums text-muted transition hover:border-fudan hover:text-fudan lg:text-center"
               >
                 {year}
               </a>
@@ -230,13 +230,13 @@ export default function PublicationsPage() {
         </aside>
 
         <div className="min-w-0">
-          <p className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1 rounded-lg border border-line bg-white px-4 py-3 text-sm text-muted shadow-sm">
-            <span className="font-semibold text-ink">Labels:</span>
+          <p className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1 rounded-xl border border-line bg-white px-5 py-3.5 text-sm text-muted">
+            <span className="font-medium text-ink">Labels:</span>
             <span className="inline-flex items-baseline gap-1.5">
               <span className="font-semibold text-fudan">†</span>
               <span>co-first authors</span>
             </span>
-            <span className="text-line">|</span>
+            <span aria-hidden="true" className="hidden text-line sm:inline">|</span>
             <span className="inline-flex items-baseline gap-1.5">
               <span className="font-semibold text-fudan">*</span>
               <span>corresponding author</span>
@@ -246,10 +246,12 @@ export default function PublicationsPage() {
           {highlightedPublications.length > 0 ? (
             <section
               id="highlighted"
-              className="mb-8 scroll-mt-28 overflow-hidden rounded-lg border border-line bg-white p-5 shadow-sm"
+              className="mb-8 scroll-mt-28 overflow-hidden rounded-xl border border-line bg-white p-6 sm:p-7"
             >
-              <h2 className="text-xl font-semibold tracking-[-0.015em] text-ink">Highlighted papers</h2>
-              <ol className="mt-4 divide-y divide-line">
+              <h2 className="display-title border-b border-line pb-3.5 text-[1.5rem] font-normal tracking-[-0.018em] text-ink sm:text-[1.65rem]">
+                Highlighted papers
+              </h2>
+              <ol className="mt-5 divide-y divide-line">
                 {highlightedPublications.map((publication, index) => (
                   <li
                     key={`highlighted-${publication.title}`}
@@ -273,9 +275,11 @@ export default function PublicationsPage() {
           ) : null}
 
           {publications.length > 0 ? (
-            <section className="scroll-mt-28 overflow-hidden rounded-lg border border-line bg-white p-5 shadow-sm">
-              <h2 className="text-xl font-semibold tracking-[-0.015em] text-ink">All publications</h2>
-              <div className="mt-4 space-y-6">
+            <section className="scroll-mt-28 overflow-hidden rounded-xl border border-line bg-white p-6 sm:p-7">
+              <h2 className="display-title border-b border-line pb-3.5 text-[1.5rem] font-normal tracking-[-0.018em] text-ink sm:text-[1.65rem]">
+                All publications
+              </h2>
+              <div className="mt-6 space-y-7">
                 {publicationYears.map((year) => {
                   const yearPublications = publications.filter((publication) => publication.year === year);
 
@@ -321,8 +325,8 @@ export default function PublicationsPage() {
               </div>
             </section>
           ) : (
-            <div className="rounded-lg border border-line bg-white p-8 text-center shadow-sm">
-              <h2 className="text-2xl font-semibold tracking-[-0.015em] text-ink">Publications coming soon</h2>
+            <div className="rounded-xl border border-line bg-white p-8 text-center">
+              <h2 className="display-title text-2xl font-normal tracking-[-0.015em] text-ink">Publications coming soon</h2>
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted">
                 This page is ready for journal articles and preprints once the publication record is added.
               </p>

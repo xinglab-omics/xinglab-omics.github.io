@@ -110,12 +110,12 @@ export default function ShipeiXingPage() {
         description={piProfile.title}
       />
 
-      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:py-12">
-        <aside className="rounded-lg border border-line bg-white p-6 shadow-sm lg:sticky lg:top-28">
+      <section className="reading-shell grid gap-8 py-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-10 lg:py-12">
+        <aside className="rounded-xl border border-line bg-white p-6 lg:sticky lg:top-28">
           <div className="flex items-center gap-5 lg:flex-col lg:items-start lg:gap-4">
             <PersonAvatar name={piProfile.name} image={piProfile.image} size="xl" priority />
             <div className="min-w-0">
-              <h2 className="text-2xl font-semibold tracking-[-0.015em] text-ink">
+              <h2 className="display-title text-[1.6rem] font-normal tracking-[-0.016em] text-ink">
                 {piProfile.name}
                 {piProfile.chineseName ? (
                   <span lang="zh-Hans" className="font-cjk ml-2.5 text-lg font-normal text-muted">
@@ -155,32 +155,24 @@ export default function ShipeiXingPage() {
 
         <div className="grid min-w-0 gap-6">
           {hasBio ? (
-            <section className="rounded-lg border border-line bg-white p-6 shadow-sm sm:p-8">
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-semibold tabular-nums tracking-[0.08em] text-fudan">01</span>
-                <span className="h-px flex-1 bg-line" />
-              </div>
-              <h2 className="mt-3.5 text-xl font-semibold tracking-[-0.015em] text-ink sm:text-2xl">
+            <section className="rounded-xl border border-line bg-white p-6 sm:p-8">
+              <h2 className="display-title border-b border-line pb-3.5 text-[1.5rem] font-normal tracking-[-0.018em] text-ink sm:text-[1.7rem]">
                 Biography
               </h2>
-              <p className="mt-3.5 text-sm leading-7 text-muted sm:text-base sm:leading-7">{piProfile.bio}</p>
+              <p className="mt-4 text-sm leading-7 text-muted sm:text-[15.5px] sm:leading-[1.74] [text-wrap:pretty]">
+                {piProfile.bio}
+              </p>
             </section>
           ) : null}
 
-          <section className="rounded-lg border border-line bg-white p-6 shadow-sm sm:p-8">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-semibold tabular-nums tracking-[0.08em] text-fudan">
-                {hasBio ? "02" : "01"}
-              </span>
-              <span className="h-px flex-1 bg-line" />
-            </div>
-            <h2 className="mt-3.5 text-xl font-semibold tracking-[-0.015em] text-ink sm:text-2xl">
-              Appointments & Education
+          <section className="rounded-xl border border-line bg-white p-6 sm:p-8">
+            <h2 className="display-title border-b border-line pb-3.5 text-[1.5rem] font-normal tracking-[-0.018em] text-ink sm:text-[1.7rem]">
+              Appointments &amp; Education
             </h2>
-            <div className="mt-5 grid gap-4">
+            <div className="mt-6 grid gap-5">
               {experienceAndEducation.map((entry) => (
-                <article key={`${entry.period}-${entry.institution}`} className="border-l-2 border-fudan pl-4">
-                  <p className="text-sm font-semibold text-ink">
+                <article key={`${entry.period}-${entry.institution}`} className="border-l-2 border-fudan/80 pl-4">
+                  <p className="text-sm font-medium text-ink">
                     <span className="tabular-nums">{entry.period}</span>
                     <span className="mx-2 text-line">|</span>
                     <span className="text-ink">{entry.title}</span>
@@ -191,24 +183,18 @@ export default function ShipeiXingPage() {
             </div>
           </section>
 
-          <section className="rounded-lg border border-line bg-white p-6 shadow-sm sm:p-8">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-semibold tabular-nums tracking-[0.08em] text-fudan">
-                {hasBio ? "03" : "02"}
-              </span>
-              <span className="h-px flex-1 bg-line" />
-            </div>
-            <h2 className="mt-3.5 text-xl font-semibold tracking-[-0.015em] text-ink sm:text-2xl">
-              Selected Honors & Awards
+          <section className="rounded-xl border border-line bg-white p-6 sm:p-8">
+            <h2 className="display-title border-b border-line pb-3.5 text-[1.5rem] font-normal tracking-[-0.018em] text-ink sm:text-[1.7rem]">
+              Selected Honors &amp; Awards
             </h2>
-            <ul className="mt-5 divide-y divide-line/70 text-sm leading-6 text-muted">
+            <ul className="mt-5 divide-y divide-line/80 text-sm leading-6 text-muted">
               {honors.map((honor) => (
                 <li
                   key={`${honor.year}-${honor.title}`}
                   className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-3 py-3 first:pt-0 last:pb-0"
                 >
-                  <span className="font-semibold tabular-nums text-fudan">{honor.year}</span>
-                  <span className={honor.highlight ? "font-semibold text-ink" : undefined}>
+                  <span className="font-medium tabular-nums text-fudan">{honor.year}</span>
+                  <span className={honor.highlight ? "font-medium text-ink" : undefined}>
                     <span className="block text-ink/90">{honor.title}</span>
                     {honor.chineseTitle ? (
                       <span lang="zh-Hans" className="font-cjk mt-0.5 block text-muted">
@@ -221,15 +207,11 @@ export default function ShipeiXingPage() {
             </ul>
           </section>
 
-          <section className="rounded-lg border border-line bg-white p-6 shadow-sm sm:p-8">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-semibold tabular-nums tracking-[0.08em] text-fudan">
-                {hasBio ? "04" : "03"}
-              </span>
-              <span className="h-px flex-1 bg-line" />
-            </div>
-            <h2 className="mt-3.5 text-xl font-semibold tracking-[-0.015em] text-ink sm:text-2xl">Service</h2>
-            <ul className="guide-bullets mt-5 grid gap-3 text-sm leading-6 text-muted">
+          <section className="rounded-xl border border-line bg-white p-6 sm:p-8">
+            <h2 className="display-title border-b border-line pb-3.5 text-[1.5rem] font-normal tracking-[-0.018em] text-ink sm:text-[1.7rem]">
+              Service
+            </h2>
+            <ul className="guide-bullets mt-5 grid gap-3.5 text-sm leading-6 text-muted">
               {serviceItems.map(({ item, content }) => (
                 <li key={item}>{content}</li>
               ))}

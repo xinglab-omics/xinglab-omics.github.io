@@ -62,9 +62,7 @@ Current examples:
 
 ```text
 /images/branding/FDU_logo.png
-/images/hero/LCMS.svg
-/images/hero/tomatidine.svg
-/images/hero/tomatidine-PEA.svg
+/images/hero/hero-constellation.png
 /images/papers/2026_conjugate.png
 /images/papers/2023_buddy.png
 /images/profiles/shipei-xing-profile.png
@@ -421,7 +419,7 @@ Some visual and layout settings are outside content files:
 | --- | --- |
 | `app/globals.css` | Theme colors, especially `--color-paper`, `--color-fudan`, `--color-sage`, and `--color-line` |
 | `app/page.tsx` | Homepage section order, hero text, hero tags, and major section spacing |
-| `components/HeroVisual.tsx` | Hero SVG artwork, node colors, icons, labels, module hover behavior, and artwork offset |
+| `components/HeroArtwork.tsx` | Homepage hero watercolor constellation artwork and subtle motion layer |
 | `components/HeroScrollAnimation.tsx` | Hero scroll animation direction, distance, scale, opacity, blur, and rotation |
 | `components/FeaturedPapersRail.tsx` | Featured papers carousel layout and controls |
 | `components/NewsTicker.tsx` | Latest-news ticker timing and layout |

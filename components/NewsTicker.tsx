@@ -1,7 +1,7 @@
 "use client";
 
 import { staticPageHref } from "@/lib/site-paths";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { useAutoAdvance } from "@/lib/use-auto-advance";
 
@@ -11,12 +11,15 @@ type NewsTickerProps = {
 
 export function NewsTicker({ items }: NewsTickerProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hoveredOrFocused, setHoveredOrFocused] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
   const section = useRef<HTMLElement>(null);
+
   const nextItem = useCallback(() => {
     setActiveIndex((current) => (current + 1) % items.length);
   }, [items.length]);
-  useAutoAdvance(section, items.length > 1 && !paused, 3000, nextItem);
+
+  useAutoAdvance(section, items.length > 1 && !hoveredOrFocused && !userPaused, 6000, nextItem);
 
   if (items.length === 0) {
     return null;
@@ -27,48 +30,85 @@ export function NewsTicker({ items }: NewsTickerProps) {
   return (
     <section
       ref={section}
-      className="border-b border-line bg-white"
+      className="border-y border-line bg-white"
       aria-label="Latest news"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
+      onMouseEnter={() => setHoveredOrFocused(true)}
+      onMouseLeave={() => setHoveredOrFocused(false)}
+      onFocusCapture={() => setHoveredOrFocused(true)}
+      onBlurCapture={() => setHoveredOrFocused(false)}
     >
-      <div className="mx-auto grid min-h-[220px] max-w-7xl gap-4 overflow-hidden px-5 py-5 sm:px-8 lg:min-h-[116px] lg:grid-cols-[160px_minmax(0,1fr)_auto] lg:items-center">
-        <div>
-          <p className="eyebrow">Latest News</p>
-          <p className="mt-1 text-xs tabular-nums text-muted">{item.dateLabel}</p>
+      <div className="page-shell grid gap-4 py-6 lg:grid-cols-[156px_minmax(0,1fr)_auto] lg:items-center lg:gap-8 lg:py-5">
+        <div className="flex items-center gap-3 lg:block">
+          <span className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.01em] text-fudan">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-fudan" />
+            <span>Latest news</span>
+          </span>
+          <p className="text-xs tabular-nums text-muted lg:mt-1">{item.dateLabel}</p>
         </div>
 
-        <div className="flex min-h-20 min-w-0 flex-col justify-center overflow-hidden lg:min-h-16">
-          <p className="h-6 overflow-hidden text-ellipsis whitespace-nowrap text-base font-semibold leading-6 text-ink">
-            <a href={item.href} className="transition hover:text-fudan">
+        <div className="min-w-0">
+          <p className="text-[15.5px] font-medium leading-snug tracking-[-0.012em] text-ink">
+            <a
+              href={item.href}
+              className="transition-colors duration-200 hover:text-fudan"
+            >
               {item.title}
             </a>
           </p>
-          <p className="mt-1 h-12 overflow-hidden text-sm leading-6 text-muted">{item.summary}</p>
+          <p className="mt-1 line-clamp-2 text-sm leading-6 text-muted">
+            {item.summary}
+          </p>
         </div>
 
-        <div className="flex flex-col items-center gap-3 lg:justify-self-end">
-          <div className="flex items-center gap-2">
-            {items.map((newsItem, index) => (
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-1 lg:flex-col lg:items-end lg:justify-center lg:gap-2.5 lg:pt-0">
+          <div className="flex items-center gap-1">
+            {items.map((newsItem, index) => {
+              const active = index === activeIndex;
+              return (
+                <button
+                  key={newsItem.href}
+                  type="button"
+                  onClick={() => setActiveIndex(index)}
+                  aria-label={`Show news item ${index + 1}: ${newsItem.title}`}
+                  aria-current={active ? "true" : undefined}
+                  className="group flex h-7 items-center justify-center px-1 focus-visible:rounded"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all duration-300 ${
+                      active
+                        ? "w-5 bg-fudan"
+                        : "w-1.5 bg-ink/20 group-hover:bg-ink/45"
+                    }`}
+                  />
+                </button>
+              );
+            })}
+            {items.length > 1 ? (
               <button
-                key={newsItem.href}
                 type="button"
-                className={`size-2.5 rounded-full transition ${
-                  index === activeIndex ? "bg-fudan" : "bg-line hover:bg-muted"
-                }`}
-                aria-label={`Show news item ${index + 1}`}
-                onClick={() => setActiveIndex(index)}
-              />
-            ))}
+                onClick={() => setUserPaused((current) => !current)}
+                aria-label={userPaused ? "Play news rotation" : "Pause news rotation"}
+                className="ml-1 inline-flex size-7 items-center justify-center rounded-full text-muted transition-colors hover:bg-paper hover:text-ink"
+              >
+                {userPaused ? (
+                  <Play aria-hidden="true" size={12} />
+                ) : (
+                  <Pause aria-hidden="true" size={12} />
+                )}
+              </button>
+            ) : null}
           </div>
+
           <a
             href={staticPageHref("/news")}
             className="editorial-link group shrink-0"
           >
-            <span>View all news</span>
-            <ArrowRight aria-hidden="true" size={14} className="transition group-hover:translate-x-1" />
+            <span>All news</span>
+            <ArrowRight
+              aria-hidden="true"
+              size={14}
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            />
           </a>
         </div>
       </div>
