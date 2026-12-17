@@ -8,9 +8,9 @@ import { ResearchHighlightCard } from "@/components/ResearchHighlightCard";
 import { ResearchIntroPanel } from "@/components/ResearchIntroPanel";
 import {
   featuredPaperSpotlights,
-  members,
   newsItemId,
   newsItems,
+  publications,
   researchAreas,
   researchDirectionsIntro,
   researchDirectionsQuestion
@@ -42,10 +42,6 @@ const latestNewsItems = newsItems.slice(0, 4).map((item) => {
     href: staticPageHref(`/news#${newsItemId(item)}`)
   };
 });
-
-const labMemberNames = members
-  .filter((member) => !member.isOpenPosition)
-  .map((member) => member.name);
 
 export default function HomePage() {
   return (
@@ -159,16 +155,30 @@ export default function HomePage() {
       <NewsTicker items={latestNewsItems} />
 
       <FeaturedPapersRail
-        labMemberNames={labMemberNames}
         spotlights={featuredPaperSpotlights}
+        totalPublications={publications.length}
       />
 
-      <section className="border-b border-line bg-alabaster py-16 sm:py-20 lg:py-24">
+      <section className="border-b border-line bg-alabaster py-14 sm:py-18 lg:py-20">
         <div className="page-shell">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 lg:mb-10">
+            <h2 className="display-title text-[clamp(1.85rem,2.6vw,2.5rem)] font-normal leading-[1.12] tracking-[-0.022em] text-ink">
+              Research directions
+            </h2>
+
+            <a href={staticPageHref("/research")} className="editorial-link group shrink-0">
+              <span>Explore research</span>
+              <ArrowRight
+                aria-hidden="true"
+                size={14}
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+              />
+            </a>
+          </div>
+
           <ResearchIntroPanel
             intro={researchDirectionsIntro}
             question={researchDirectionsQuestion}
-            showExploreLink
           />
 
           <div className="mt-14 grid gap-9 md:grid-cols-3 lg:mt-16 lg:gap-12">

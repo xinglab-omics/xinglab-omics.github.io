@@ -37,7 +37,7 @@ const highlightedPublications = publications
     return (publicationOrder.get(a.title) ?? 0) - (publicationOrder.get(b.title) ?? 0);
   });
 
-const MAX_INLINE_AUTHORS = 18;
+const MAX_INLINE_AUTHORS = 10;
 
 const authorToggleScript = `{
   document.addEventListener("click", (event) => {
@@ -132,7 +132,7 @@ function renderAuthors(publication: Publication) {
   const sortedIndices = Array.from(keepIndices).sort((a, b) => a - b);
   const hiddenCount = authorNames.length - sortedIndices.length;
 
-  if (hiddenCount < 4) {
+  if (hiddenCount < 3) {
     return renderAuthorList(publication, authorNames);
   }
 
@@ -178,10 +178,10 @@ function renderVenue(publication: Publication) {
 
   return (
     <>
-      <strong className="font-semibold text-ink">{journal}</strong>
+      <span className="font-medium text-fudan">{journal}</span>
       {rest}
       {rest.endsWith(".") ? " " : ", "}
-      {publication.year}
+      <span className="tabular-nums">{publication.year}</span>
     </>
   );
 }
@@ -207,12 +207,17 @@ export default function PublicationsPage() {
 
       <section className="reading-shell grid gap-8 py-10 lg:grid-cols-[130px_minmax(0,1fr)] lg:gap-10 lg:py-12">
         <aside className="min-w-0 lg:sticky lg:top-28 lg:h-fit">
-          <p className="text-xs font-medium text-muted">Jump to</p>
-          <nav className="mt-3 flex min-w-0 flex-wrap gap-2 lg:grid lg:gap-2">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+            Jump to
+          </p>
+          <nav
+            aria-label="Publication sections"
+            className="mt-3 flex min-w-0 flex-wrap gap-1.5 lg:grid lg:gap-0.5 lg:border-l lg:border-line lg:pl-3"
+          >
             {highlightedPublications.length > 0 ? (
               <a
                 href="#highlighted"
-                className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-fudan lg:text-center"
+                className="rounded-md px-2.5 py-1.5 text-[13px] font-medium text-fudan transition hover:bg-white lg:-ml-3 lg:rounded-l-none lg:border-l-2 lg:border-fudan lg:pl-3 lg:hover:bg-transparent"
               >
                 Highlighted
               </a>
@@ -221,7 +226,7 @@ export default function PublicationsPage() {
               <a
                 key={year}
                 href={`#year-${year}`}
-                className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium tabular-nums text-muted transition hover:border-fudan hover:text-fudan lg:text-center"
+                className="rounded-md px-2.5 py-1.5 text-[13px] font-medium tabular-nums text-muted transition hover:bg-white hover:text-ink lg:-ml-3 lg:rounded-l-none lg:border-l-2 lg:border-transparent lg:pl-3 lg:hover:border-fudan/60 lg:hover:bg-transparent lg:hover:text-fudan"
               >
                 {year}
               </a>
@@ -255,18 +260,18 @@ export default function PublicationsPage() {
                 {highlightedPublications.map((publication, index) => (
                   <li
                     key={`highlighted-${publication.title}`}
-                    className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[2rem_minmax(0,1fr)]"
+                    className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-2 py-3.5 first:pt-0 last:pb-0 sm:grid-cols-[2rem_minmax(0,1fr)]"
                   >
-                    <span className="text-sm font-semibold tabular-nums text-fudan">{index + 1}.</span>
+                    <span className="text-sm font-medium tabular-nums text-muted/80">{index + 1}.</span>
                     <div className="min-w-0">
                       <a
                         href={publicationHref(publication)}
-                        className="break-words text-sm leading-5 text-fudan transition hover:text-ink"
+                        className="break-words text-[14.5px] font-medium leading-snug text-ink transition-colors hover:text-fudan"
                       >
                         {publication.title}
                       </a>
-                      <div className="mt-1.5 break-words text-sm leading-5 text-muted">{renderAuthors(publication)}</div>
-                      <p className="mt-1 break-words text-sm leading-5 text-muted">{renderVenue(publication)}</p>
+                      <div className="mt-1.5 break-words text-[13.5px] leading-5 text-muted">{renderAuthors(publication)}</div>
+                      <p className="mt-1 break-words text-[13.5px] leading-5 text-muted">{renderVenue(publication)}</p>
                     </div>
                   </li>
                 ))}
@@ -296,21 +301,21 @@ export default function PublicationsPage() {
 
                           return (
                             <li key={publication.title}>
-                              <span className="font-semibold tabular-nums text-fudan">{`${publicationNumber}.`}</span>
+                              <span className="font-medium tabular-nums text-muted/80">{`${publicationNumber}.`}</span>
                               <article id={publicationId(publication)}>
                                 <div className="min-w-0">
-                                  <h4 className="text-fudan">
+                                  <h4 className="text-[14.5px] font-medium leading-snug text-ink">
                                     {publication.url ? (
-                                      <a href={publicationHref(publication)} className="transition hover:text-ink">
+                                      <a href={publicationHref(publication)} className="transition-colors hover:text-fudan">
                                         {publication.title}
                                       </a>
                                     ) : publication.title}
                                   </h4>
-                                  <div className="mt-1.5">{renderAuthors(publication)}</div>
-                                  <p className="mt-1">{renderVenue(publication)}</p>
+                                  <div className="mt-1.5 text-[13.5px]">{renderAuthors(publication)}</div>
+                                  <p className="mt-1 text-[13.5px]">{renderVenue(publication)}</p>
                                 </div>
                                 {publication.preprint ? (
-                                  <span className="w-fit shrink-0 rounded-full bg-paper px-3 py-1 text-xs font-semibold text-fudan">
+                                  <span className="w-fit shrink-0 rounded-full border border-line bg-paper px-2.5 py-0.5 text-[11.5px] font-medium text-muted">
                                     Preprint
                                   </span>
                                 ) : null}

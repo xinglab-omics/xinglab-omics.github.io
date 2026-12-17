@@ -1,7 +1,7 @@
 "use client";
 
 import { staticPageHref } from "@/lib/site-paths";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { useAutoAdvance } from "@/lib/use-auto-advance";
 
@@ -12,14 +12,13 @@ type NewsTickerProps = {
 export function NewsTicker({ items }: NewsTickerProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredOrFocused, setHoveredOrFocused] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
   const section = useRef<HTMLElement>(null);
 
   const nextItem = useCallback(() => {
     setActiveIndex((current) => (current + 1) % items.length);
   }, [items.length]);
 
-  useAutoAdvance(section, items.length > 1 && !hoveredOrFocused && !userPaused, 6000, nextItem);
+  useAutoAdvance(section, items.length > 1 && !hoveredOrFocused, 6000, nextItem);
 
   if (items.length === 0) {
     return null;
@@ -43,21 +42,39 @@ export function NewsTicker({ items }: NewsTickerProps) {
             <span aria-hidden="true" className="size-1.5 rounded-full bg-fudan" />
             <span>Latest news</span>
           </span>
-          <p className="text-xs tabular-nums text-muted lg:mt-1">{item.dateLabel}</p>
+          <p className="whitespace-nowrap text-xs tabular-nums text-muted lg:mt-1">
+            {item.dateLabel}
+          </p>
         </div>
 
-        <div className="min-w-0">
-          <p className="text-[15.5px] font-medium leading-snug tracking-[-0.012em] text-ink">
-            <a
-              href={item.href}
-              className="transition-colors duration-200 hover:text-fudan"
-            >
-              {item.title}
-            </a>
-          </p>
-          <p className="mt-1 line-clamp-2 text-sm leading-6 text-muted">
-            {item.summary}
-          </p>
+        <div className="grid min-w-0 items-start">
+          {items.map((newsItem, index) => {
+            const active = index === activeIndex;
+            return (
+              <div
+                key={newsItem.href}
+                aria-hidden={!active}
+                className={`col-start-1 row-start-1 min-w-0 transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none ${
+                  active
+                    ? "visible opacity-100"
+                    : "pointer-events-none invisible opacity-0"
+                }`}
+              >
+                <p className="text-[15.5px] font-medium leading-snug tracking-[-0.012em] text-ink">
+                  <a
+                    href={newsItem.href}
+                    tabIndex={active ? undefined : -1}
+                    className="transition-colors duration-200 hover:text-fudan"
+                  >
+                    {newsItem.title}
+                  </a>
+                </p>
+                <p className="mt-1 line-clamp-2 text-sm leading-6 text-muted">
+                  {newsItem.summary}
+                </p>
+              </div>
+            );
+          })}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 pt-1 lg:flex-col lg:items-end lg:justify-center lg:gap-2.5 lg:pt-0">
@@ -83,20 +100,6 @@ export function NewsTicker({ items }: NewsTickerProps) {
                 </button>
               );
             })}
-            {items.length > 1 ? (
-              <button
-                type="button"
-                onClick={() => setUserPaused((current) => !current)}
-                aria-label={userPaused ? "Play news rotation" : "Pause news rotation"}
-                className="ml-1 inline-flex size-7 items-center justify-center rounded-full text-muted transition-colors hover:bg-paper hover:text-ink"
-              >
-                {userPaused ? (
-                  <Play aria-hidden="true" size={12} />
-                ) : (
-                  <Pause aria-hidden="true" size={12} />
-                )}
-              </button>
-            ) : null}
           </div>
 
           <a

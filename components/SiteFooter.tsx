@@ -17,7 +17,7 @@ export function SiteFooter() {
               className="h-9 w-10 shrink-0 object-contain brightness-0 invert opacity-90"
             />
             <div>
-              <p className="text-sm font-semibold tracking-[-0.01em] text-white">Xing Lab</p>
+              <p className="display-title text-[1.12rem] font-medium leading-tight tracking-[-0.015em] text-white">Xing Lab</p>
               <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-white/55">
                 Metabolomics &amp; Xenobiotic Metabolism
               </p>

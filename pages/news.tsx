@@ -38,13 +38,18 @@ export default function NewsPage() {
 
       <section className="reading-shell grid gap-8 py-10 lg:grid-cols-[130px_minmax(0,1fr)] lg:gap-10 lg:py-12">
         <aside className="min-w-0 lg:sticky lg:top-28 lg:h-fit">
-          <p className="text-xs font-medium text-muted">Jump to</p>
-          <nav aria-label="News years" className="mt-3 flex min-w-0 flex-wrap gap-2 lg:grid lg:gap-2">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+            Jump to
+          </p>
+          <nav
+            aria-label="News years"
+            className="mt-3 flex min-w-0 flex-wrap gap-1.5 lg:grid lg:gap-0.5 lg:border-l lg:border-line lg:pl-3"
+          >
             {newsYears.map((year) => (
               <a
                 key={year}
                 href={`#year-${year}`}
-                className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium tabular-nums text-muted transition hover:border-fudan hover:text-fudan lg:text-center"
+                className="rounded-md px-2.5 py-1.5 text-[13px] font-medium tabular-nums text-muted transition hover:bg-white hover:text-ink lg:-ml-3 lg:rounded-l-none lg:border-l-2 lg:border-transparent lg:pl-3 lg:hover:border-fudan/60 lg:hover:bg-transparent lg:hover:text-fudan"
               >
                 {year}
               </a>
@@ -80,29 +85,39 @@ export default function NewsPage() {
                         }`}
                       >
                         {image && item.imageVariant !== "side" ? (
-                          <div className="border-b border-line bg-paper/50 p-4 sm:p-5">
+                          <figure className="border-b border-line bg-paper/50 p-4 sm:p-5">
                             <SiteImage
                               src={image}
                               alt={item.title}
                               loading={loading}
                               fetchPriority={fetchPriority}
                               sizes="(min-width: 1280px) 1020px, (min-width: 640px) calc(100vw - 88px), calc(100vw - 64px)"
-                              className="mx-auto max-h-[380px] w-auto max-w-full rounded object-contain"
+                              className="mx-auto max-h-[380px] w-auto max-w-full rounded-lg border border-line/70 object-contain"
                             />
-                          </div>
+                            {item.imageCaption ? (
+                              <figcaption className="mt-2 text-right text-[11px] text-muted">
+                                {item.imageCaption}
+                              </figcaption>
+                            ) : null}
+                          </figure>
                         ) : null}
 
                         {hasSideImage && image ? (
-                          <div className="flex items-center justify-center border-b border-line bg-paper/50 p-3 md:border-b-0 md:border-r md:p-0">
+                          <figure className="flex flex-col items-center justify-center border-b border-line bg-paper/50 p-3 md:border-b-0 md:border-r md:p-3">
                             <SiteImage
                               src={image}
                               alt={item.title}
                               loading={loading}
                               fetchPriority={fetchPriority}
                               sizes="(min-width: 768px) 220px, (min-width: 640px) calc(100vw - 66px), calc(100vw - 42px)"
-                              className="max-h-60 w-auto object-contain md:h-full md:max-h-none md:w-full"
+                              className="max-h-60 w-auto rounded-lg object-contain md:max-h-none md:w-full"
                             />
-                          </div>
+                            {item.imageCaption ? (
+                              <figcaption className="mt-1.5 w-full text-right text-[11px] text-muted">
+                                {item.imageCaption}
+                              </figcaption>
+                            ) : null}
+                          </figure>
                         ) : null}
 
                         <div className="p-6 sm:p-7">

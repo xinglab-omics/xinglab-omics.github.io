@@ -112,8 +112,8 @@ export default function ShipeiXingPage() {
 
       <section className="reading-shell grid gap-8 py-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-10 lg:py-12">
         <aside className="rounded-xl border border-line bg-white p-6 lg:sticky lg:top-28">
-          <div className="flex items-center gap-5 lg:flex-col lg:items-start lg:gap-4">
-            <PersonAvatar name={piProfile.name} image={piProfile.image} size="xl" priority />
+          <div className="flex items-center gap-5 lg:flex-col lg:items-start lg:gap-5">
+            <PersonAvatar name={piProfile.name} image={piProfile.image} size="portraitCard" priority />
             <div className="min-w-0">
               <h2 className="display-title text-[1.6rem] font-normal tracking-[-0.016em] text-ink">
                 {piProfile.name}
@@ -135,16 +135,16 @@ export default function ShipeiXingPage() {
           >
             <a
               href={`mailto:${piProfile.email}`}
-              className="inline-flex items-center gap-2.5 font-semibold text-fudan transition hover:text-ink"
+              className="inline-flex items-center gap-2.5 font-medium text-muted transition-colors hover:text-fudan"
             >
-              <Mail aria-hidden="true" size={16} className="shrink-0" />
+              <Mail aria-hidden="true" size={15} className="shrink-0 text-fudan/80" />
               <span className="break-all">{piProfile.email}</span>
             </a>
             {piProfile.links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="inline-flex items-center gap-2.5 font-semibold text-fudan transition hover:text-ink"
+                className="inline-flex items-center gap-2.5 font-medium text-muted transition-colors hover:text-fudan"
               >
                 <ProfileLinkIcon label={link.label} />
                 <span>{link.label}</span>
@@ -211,7 +211,9 @@ export default function ShipeiXingPage() {
             <h2 className="display-title border-b border-line pb-3.5 text-[1.5rem] font-normal tracking-[-0.018em] text-ink sm:text-[1.7rem]">
               Service
             </h2>
-            <ul className="guide-bullets mt-5 grid gap-3.5 text-sm leading-6 text-muted">
+            <ul
+              className={`${serviceItems.length > 1 ? "guide-bullets " : ""}mt-5 grid gap-3.5 text-sm leading-6 text-muted`}
+            >
               {serviceItems.map(({ item, content }) => (
                 <li key={item}>{content}</li>
               ))}

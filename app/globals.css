@@ -122,39 +122,14 @@
     text-wrap: balance;
   }
 
-  /* Featured publications: horizontal editorial showcase rows */
-  .featured-papers-list {
-    display: flex;
-    flex-direction: column;
+  /* Hide scrollbar while preserving trackpad/touch horizontal scroll */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
-  .featured-paper-item {
-    display: grid;
-    gap: 1.75rem;
-    padding-block: 2.5rem;
-    border-bottom: 1px solid var(--color-line);
-    align-items: center;
-  }
-
-  .featured-paper-item:first-child {
-    padding-top: 0;
-  }
-
-  .featured-paper-item:last-child {
-    padding-bottom: 0;
-    border-bottom: none;
-  }
-
-  .featured-paper-title {
-    font-size: clamp(1.4rem, 1.95vw, 1.9rem);
-  }
-
-  @media (min-width: 1024px) {
-    .featured-paper-item {
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-      gap: 3.5rem;
-      padding-block: 3rem;
-    }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 
   .publication-list > li {
@@ -382,7 +357,7 @@ a {
   }
 
   .hero-art-figure img {
-    max-height: min(72svh, 620px);
+    max-height: min(68svh, 590px);
     object-fit: contain;
   }
 
@@ -406,7 +381,7 @@ a {
   }
 
   .hero-art-figure img {
-    max-height: min(74svh, 660px);
+    max-height: min(70svh, 625px);
   }
 
   .hero-copy-veil {

@@ -85,13 +85,8 @@ export function SiteHeader({ pathname }: { pathname: string }) {
               height={62}
               className="h-11 w-[52px] shrink-0 object-contain sm:h-12 sm:w-14"
             />
-            <span className="leading-none">
-              <span className="block text-base font-semibold tracking-[-0.02em] text-ink sm:text-lg">
-                Xing Lab
-              </span>
-              <span className="mt-1 hidden text-[9px] font-semibold uppercase tracking-[0.16em] text-muted sm:block">
-                Fudan University
-              </span>
+            <span className="display-title text-[1.28rem] font-medium leading-none tracking-[-0.02em] text-ink sm:text-[1.46rem]">
+              Xing Lab
             </span>
           </span>
           <span aria-hidden="true" className="h-7 w-px shrink-0 bg-line" />

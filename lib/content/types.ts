@@ -91,6 +91,7 @@ export type NewsItem = {
   link?: string;
   image?: string;
   imageVariant?: "wide" | "side";
+  imageCaption?: string;
 };
 
 export type RoleNote = {

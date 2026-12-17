@@ -33,11 +33,21 @@ type FavoriteMoleculeProps = {
   molecule: FavoriteMoleculeData;
   owner: string;
   preview?: string;
+  popoverAlign?: "left" | "right";
 };
 
 // One line on the profile; the structure shows in a hover card, and a click opens it large.
-export function FavoriteMolecule({ molecule, owner, preview }: FavoriteMoleculeProps) {
+export function FavoriteMolecule({
+  molecule,
+  owner,
+  preview,
+  popoverAlign = "right"
+}: FavoriteMoleculeProps) {
   const structureSrc = withBasePath(molecule.structure);
+  const alignClass =
+    popoverAlign === "left"
+      ? "sm:left-0 sm:right-auto sm:translate-x-0"
+      : "sm:left-auto sm:right-0 sm:translate-x-0";
 
   return (
     <div className="group relative inline-flex">
@@ -54,7 +64,7 @@ export function FavoriteMolecule({ molecule, owner, preview }: FavoriteMoleculeP
       </a>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-full z-30 mt-2 hidden w-64 -translate-x-1/2 overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-line peer-focus-visible:block [@media(hover:hover)]:group-hover:block sm:left-auto sm:right-0 sm:translate-x-0"
+        className={`pointer-events-none absolute left-1/2 top-full z-30 mt-2 hidden w-64 -translate-x-1/2 overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-line peer-focus-visible:block [@media(hover:hover)]:group-hover:block ${alignClass}`}
       >
         <span className="flex items-center gap-1.5 px-4 pb-2 pt-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
           <Heart size={11} className="fill-fudan text-fudan" />

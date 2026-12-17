@@ -18,10 +18,10 @@ export function ResearchIntroPanel({
   return (
     <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
       <div className="lg:col-span-6">
-        <h2 className="display-title text-[clamp(1.75rem,2.65vw,2.6rem)] font-normal leading-[1.16] tracking-[-0.024em] text-ink">
+        <p className="display-title text-[clamp(1.55rem,2.2vw,2.25rem)] font-normal leading-[1.2] tracking-[-0.022em] text-ink">
           {question}
-        </h2>
-        <p className="mt-6 max-w-[54ch] text-[15.5px] leading-[1.74] text-muted sm:text-base [text-wrap:pretty]">
+        </p>
+        <p className="mt-5 max-w-[54ch] text-[15.5px] leading-[1.74] text-muted sm:text-base [text-wrap:pretty]">
           {intro}
         </p>
         {showExploreLink ? (

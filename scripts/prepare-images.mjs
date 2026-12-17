@@ -10,7 +10,7 @@ const publicDir = path.join(root, "public");
 const recipes = {
   branding: { widths: [36, 64, 80, 96, 128, 160, 192, 288], format: "png", quality: 90 },
   hero: { widths: [480, 768, 1024, 1280], quality: 84, avifQuality: 56 },
-  profiles: { widths: [128, 256], quality: 78, avifQuality: 52, square: true },
+  profiles: { widths: [256, 384, 512], quality: 82, avifQuality: 56 },
   research: { widths: [384, 480, 704, 832, 1024, 1280], quality: 73, avifQuality: 46 },
   papers: { widths: [480, 832, 1024, 1440], quality: 86, avifQuality: 60 },
   news: { widths: [220, 440, 704, 768, 1024, 1440], quality: 83, avifQuality: 50 }
