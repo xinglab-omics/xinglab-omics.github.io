@@ -84,7 +84,11 @@ function renderAuthorLabels(publication: Publication, author: string) {
     return null;
   }
 
-  return <span className="font-semibold text-fudan">{labels.join("")}</span>;
+  return (
+    <sup className="ml-[1px] text-[0.7em] font-semibold leading-none text-fudan">
+      {labels.join("")}
+    </sup>
+  );
 }
 
 function renderAuthorSegment(publication: Publication, author: string, key: string | number) {
@@ -180,7 +184,8 @@ function renderVenue(publication: Publication) {
     <>
       <span className="font-medium text-fudan">{journal}</span>
       {rest}
-      {rest.endsWith(".") ? " " : ", "}
+      {publication.inPress ? ", in press" : null}
+      {rest.endsWith(".") && !publication.inPress ? " " : ", "}
       <span className="tabular-nums">{publication.year}</span>
     </>
   );
@@ -238,12 +243,12 @@ export default function PublicationsPage() {
           <p className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1 rounded-xl border border-line bg-white px-5 py-3.5 text-sm text-muted">
             <span className="font-medium text-ink">Labels:</span>
             <span className="inline-flex items-baseline gap-1.5">
-              <span className="font-semibold text-fudan">†</span>
+              <sup className="text-[0.75em] font-semibold leading-none text-fudan">†</sup>
               <span>co-first authors</span>
             </span>
             <span aria-hidden="true" className="hidden text-line sm:inline">|</span>
             <span className="inline-flex items-baseline gap-1.5">
-              <span className="font-semibold text-fudan">*</span>
+              <sup className="text-[0.75em] font-semibold leading-none text-fudan">*</sup>
               <span>corresponding author</span>
             </span>
           </p>
@@ -264,12 +269,18 @@ export default function PublicationsPage() {
                   >
                     <span className="text-sm font-medium tabular-nums text-muted/80">{index + 1}.</span>
                     <div className="min-w-0">
-                      <a
-                        href={publicationHref(publication)}
-                        className="break-words text-[14.5px] font-medium leading-snug text-ink transition-colors hover:text-fudan"
-                      >
-                        {publication.title}
-                      </a>
+                      {publication.url ? (
+                        <a
+                          href={publicationHref(publication)}
+                          className="break-words text-[14.5px] font-medium leading-snug text-ink transition-colors hover:text-fudan"
+                        >
+                          {publication.title}
+                        </a>
+                      ) : (
+                        <span className="break-words text-[14.5px] font-medium leading-snug text-ink">
+                          {publication.title}
+                        </span>
+                      )}
                       <div className="mt-1.5 break-words text-[13.5px] leading-5 text-muted">{renderAuthors(publication)}</div>
                       <p className="mt-1 break-words text-[13.5px] leading-5 text-muted">{renderVenue(publication)}</p>
                     </div>
@@ -314,7 +325,11 @@ export default function PublicationsPage() {
                                   <div className="mt-1.5 text-[13.5px]">{renderAuthors(publication)}</div>
                                   <p className="mt-1 text-[13.5px]">{renderVenue(publication)}</p>
                                 </div>
-                                {publication.preprint ? (
+                                {publication.inPress ? (
+                                  <span className="w-fit shrink-0 rounded-full border border-fudan/25 bg-[color-mix(in_srgb,var(--color-fudan)_6%,white)] px-2.5 py-0.5 text-[11.5px] font-medium text-fudan">
+                                    In press
+                                  </span>
+                                ) : publication.preprint ? (
                                   <span className="w-fit shrink-0 rounded-full border border-line bg-paper px-2.5 py-0.5 text-[11.5px] font-medium text-muted">
                                     Preprint
                                   </span>

@@ -74,6 +74,7 @@ export type Publication = {
   coFirstAuthors?: string[];
   correspondingAuthors?: string[];
   preprint: boolean;
+  inPress?: boolean;
   highlighted: boolean;
 };
 
