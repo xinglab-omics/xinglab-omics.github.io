@@ -1,7 +1,3 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import type { PointerEvent } from "react";
 import { SiteImage } from "@/components/SiteImage";
 
 const BEACONS = [
@@ -12,48 +8,39 @@ const BEACONS = [
 
 const SIGNAL_ARC = "M 135,645 C 305,610 415,470 540,380 C 655,295 750,245 845,195";
 
-export function HeroArtwork() {
-  const [reduceMotion, setReduceMotion] = useState(false);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const stageRef = useRef<HTMLDivElement>(null);
-  const frameRef = useRef(0);
-
-  useEffect(() => {
+const heroArtworkScript = `{
+  const stage = document.querySelector("[data-hero-art-stage]");
+  const fig = stage?.querySelector("[data-hero-art-figure]");
+  if (stage && fig) {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduceMotion(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => {
-      mq.removeEventListener("change", sync);
-      window.cancelAnimationFrame(frameRef.current);
+    let frame = 0;
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      fig.style.transform = mq.matches ? "none" : "translate3d(0.0px, 0.0px, 0)";
     };
-  }, []);
+    reset();
+    mq.addEventListener("change", reset);
+    stage.addEventListener("pointermove", (e) => {
+      if (mq.matches || e.pointerType === "touch" || frame) return;
+      const x = e.clientX, y = e.clientY;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const r = stage.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const nx = (x - r.left) / r.width - 0.5;
+        const ny = (y - r.top) / r.height - 0.5;
+        fig.style.transform = "translate3d(" + (-(nx * 14)).toFixed(1) + "px, " + (-(ny * 10)).toFixed(1) + "px, 0)";
+      });
+    }, { passive: true });
+    stage.addEventListener("pointerleave", reset, { passive: true });
+  }
+}`;
 
-  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (reduceMotion || e.pointerType === "touch" || !stageRef.current) return;
-    const { clientX, clientY } = e;
-    if (frameRef.current) return;
-    frameRef.current = window.requestAnimationFrame(() => {
-      frameRef.current = 0;
-      const rect = stageRef.current?.getBoundingClientRect();
-      if (!rect || !rect.width || !rect.height) return;
-      const nx = (clientX - rect.left) / rect.width - 0.5;
-      const ny = (clientY - rect.top) / rect.height - 0.5;
-      setOffset({ x: -(nx * 14), y: -(ny * 10) });
-    });
-  };
-
-  const handlePointerLeave = () => {
-    window.cancelAnimationFrame(frameRef.current);
-    frameRef.current = 0;
-    setOffset({ x: 0, y: 0 });
-  };
-
+export function HeroArtwork() {
   return (
     <div
-      ref={stageRef}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
+      data-hero-art-stage=""
       className="hero-art-stage pointer-events-auto mix-blend-multiply will-change-transform"
       style={{
         opacity: "var(--hero-art-opacity, 1)",
@@ -62,15 +49,14 @@ export function HeroArtwork() {
       }}
     >
       <figure
+        data-hero-art-figure=""
         className="hero-art-figure relative"
         style={{
-          transform: !reduceMotion
-            ? `translate3d(${offset.x.toFixed(1)}px, ${offset.y.toFixed(1)}px, 0)`
-            : "none",
+          transform: "translate3d(0.0px, 0.0px, 0)",
           transition: "transform 340ms cubic-bezier(0.22, 1, 0.36, 1)"
         }}
       >
-        <div className={`relative ${!reduceMotion ? "hero-living-float" : ""}`}>
+        <div className="hero-living-float relative">
           <SiteImage
             src="/images/hero/hero-constellation.png"
             alt="Editorial ink-and-watercolor illustration flowing from spectral repository discs and chromatographic MS/MS waves through a neural-network lattice into small-molecule structures."
@@ -80,48 +66,47 @@ export function HeroArtwork() {
             className="block h-auto w-full select-none object-contain"
           />
 
-          {!reduceMotion ? (
-            <svg
-              viewBox="0 0 1000 750"
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full"
-            >
-              <g fill="none">
-                <path
-                  d={SIGNAL_ARC}
-                  stroke="#8f1d22"
-                  strokeOpacity="0.12"
-                  strokeWidth="1.2"
-                  strokeDasharray="3 6"
-                />
-                <circle r="3.2" fill="#8f1d22" fillOpacity="0.65">
-                  <animateMotion dur="7.5s" repeatCount="indefinite" path={SIGNAL_ARC} />
-                </circle>
-                <circle r="2.6" fill="#4f6d8c" fillOpacity="0.55">
-                  <animateMotion dur="9.2s" begin="3.4s" repeatCount="indefinite" path={SIGNAL_ARC} />
-                </circle>
-              </g>
+          <svg
+            viewBox="0 0 1000 750"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full motion-reduce:hidden"
+          >
+            <g fill="none">
+              <path
+                d={SIGNAL_ARC}
+                stroke="#8f1d22"
+                strokeOpacity="0.12"
+                strokeWidth="1.2"
+                strokeDasharray="3 6"
+              />
+              <circle r="3.2" fill="#8f1d22" fillOpacity="0.65">
+                <animateMotion dur="7.5s" repeatCount="indefinite" path={SIGNAL_ARC} />
+              </circle>
+              <circle r="2.6" fill="#4f6d8c" fillOpacity="0.55">
+                <animateMotion dur="9.2s" begin="3.4s" repeatCount="indefinite" path={SIGNAL_ARC} />
+              </circle>
+            </g>
 
-              {BEACONS.map((b, idx) => (
-                <g key={idx} transform={`translate(${b.cx} ${b.cy})`}>
-                  <circle
-                    r="14"
-                    fill="none"
-                    stroke={b.color}
-                    strokeWidth="1.4"
-                    className="hero-beacon-ring"
-                    style={{ animationDelay: b.delay }}
-                  />
-                  <circle r="2.8" fill={b.color} fillOpacity="0.55" />
-                </g>
-              ))}
-            </svg>
-          ) : null}
+            {BEACONS.map((b, idx) => (
+              <g key={idx} transform={`translate(${b.cx} ${b.cy})`}>
+                <circle
+                  r="14"
+                  fill="none"
+                  stroke={b.color}
+                  strokeWidth="1.4"
+                  className="hero-beacon-ring"
+                  style={{ animationDelay: b.delay }}
+                />
+                <circle r="2.8" fill={b.color} fillOpacity="0.55" />
+              </g>
+            ))}
+          </svg>
         </div>
         <figcaption className="mt-1.5 text-right text-[11px] text-muted">
           Image generated by AI
         </figcaption>
       </figure>
+      <script dangerouslySetInnerHTML={{ __html: heroArtworkScript }} />
     </div>
   );
 }

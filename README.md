@@ -39,9 +39,9 @@ This repository is configured for GitHub Pages at:
 https://xing-lab.org/
 ```
 
-The GitHub Actions workflow in `.github/workflows/pages.yml` builds and deploys the static Next.js export. Pushing to `main` will update the Pages site after the workflow finishes.
+The GitHub Actions workflow in `.github/workflows/pages.yml` builds the static Next.js export (`out/`) and deploys to GitHub Pages (plus Cloudflare Pages automatically when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets are configured). For global + Mainland China edge delivery with Cloudflare Pages and Tencent EdgeOne Pages, see `DEPLOYMENT.md` and `edgeone.json`.
 
-The homepage uses the App Router for its interactive hero graphics and paper carousel. The informational routes in `pages/` use the Pages Router’s static export with `unstable_runtimeJS: false`. Their shared header and any page interactions use native HTML and small browser scripts. If a page needs React event handlers or effects, remove that page’s `unstable_runtimeJS: false` setting and verify it in a production build.
+Every route in `pages/` (including the homepage and `404`) uses the Pages Router’s static export with `unstable_runtimeJS: false`, inline CSS, preloaded self-hosted fonts, Speculation Rules prefetching, and a lightweight offline-resilient Service Worker (`public/sw.js`). Shared header navigation and page interactions use native HTML and small inline browser scripts. If a page ever needs React event handlers or effects, remove that page’s `unstable_runtimeJS: false` setting and verify it in a production build.
 
 ## Where To Edit
 
@@ -62,7 +62,7 @@ Common non-content files:
 | File | Use |
 | --- | --- |
 | `app/globals.css` | Main theme colors, including `--color-paper`, `--color-fudan`, and background color options |
-| `app/page.tsx` | Homepage section order and major layout |
+| `pages/index.tsx` | Homepage section order and major layout |
 | `components/HeroArtwork.tsx` | Homepage hero watercolor constellation artwork and subtle motion layer |
 | `components/HeroScrollAnimation.tsx` | Scroll-driven hero animation settings |
 | `components/FeaturedPapersRail.tsx` | Homepage featured paper carousel layout |

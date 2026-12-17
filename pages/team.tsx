@@ -1,7 +1,4 @@
 import { ArrowRight, Mail } from "lucide-react";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
-import { optimize } from "svgo";
 import { FavoriteMolecule, MoleculeDialog } from "@/components/FavoriteMolecule";
 import { PageIntro } from "@/components/PageIntro";
 import { PersonAvatar } from "@/components/PersonAvatar";
@@ -9,20 +6,6 @@ import { ProfileLinkIcon } from "@/components/ProfileLinkIcon";
 import { SiteImage } from "@/components/SiteImage";
 import { members, type Member, type ProfileEntry, type ProfileLink } from "@/lib/content";
 import { staticPageHref } from "@/lib/site-paths";
-
-type MoleculePreviews = Record<string, string>;
-
-// Embed only the structures used on this page so the first hover needs no network request.
-export async function getStaticProps() {
-  const previews: MoleculePreviews = {};
-  for (const member of members) {
-    const src = member.favoriteMolecule?.structure;
-    if (!src?.startsWith("/images/molecules/") || !src.endsWith(".svg") || previews[src]) continue;
-    const svg = await readFile(path.join(process.cwd(), "public", src), "utf8");
-    previews[src] = "data:image/svg+xml," + encodeURIComponent(optimize(svg).data);
-  }
-  return { props: { previews } };
-}
 
 function compactJoinedLabel(member: Member) {
   if (member.joinedLabel) {
@@ -101,13 +84,7 @@ function CareerSummary({ entries }: { entries?: ProfileEntry[] }) {
   );
 }
 
-function PrincipalInvestigatorBand({
-  member,
-  previews
-}: {
-  member: Member;
-  previews: MoleculePreviews;
-}) {
+function PrincipalInvestigatorBand({ member }: { member: Member }) {
   return (
     <section>
       <h2 className="display-title text-[clamp(1.55rem,2vw,1.9rem)] font-normal tracking-[-0.018em] text-ink">
@@ -135,7 +112,6 @@ function PrincipalInvestigatorBand({
               <FavoriteMolecule
                 molecule={member.favoriteMolecule}
                 owner={member.name}
-                preview={previews[member.favoriteMolecule.structure]}
                 popoverAlign="left"
               />
             </div>
@@ -168,11 +144,9 @@ function PrincipalInvestigatorBand({
 
 function PortraitGridCard({
   member,
-  previews,
   showGraduateRole = false
 }: {
   member: Member;
-  previews: MoleculePreviews;
   showGraduateRole?: boolean;
 }) {
   const joinedText = compactJoinedLabel(member);
@@ -225,7 +199,6 @@ function PortraitGridCard({
             <FavoriteMolecule
               molecule={member.favoriteMolecule}
               owner={member.name}
-              preview={previews[member.favoriteMolecule.structure]}
               popoverAlign="left"
             />
           ) : null}
@@ -244,7 +217,7 @@ function PortraitGridCard({
   );
 }
 
-export default function MembersPage({ previews }: { previews: MoleculePreviews }) {
+export default function MembersPage() {
   const piMembers = members.filter((member) => member.group === "Principal Investigator");
   const postdocs = members.filter((member) => !member.isOpenPosition && member.group === "Postdocs");
   const researchers = members.filter((member) => !member.isOpenPosition && member.group === "Researchers");
@@ -268,7 +241,7 @@ export default function MembersPage({ previews }: { previews: MoleculePreviews }
         <div className="grid gap-14 lg:gap-16">
           {piMembers.map((member) => (
             <div key={member.name} className="border-b border-line pb-12 lg:pb-14">
-              <PrincipalInvestigatorBand member={member} previews={previews} />
+              <PrincipalInvestigatorBand member={member} />
             </div>
           ))}
 
@@ -279,7 +252,7 @@ export default function MembersPage({ previews }: { previews: MoleculePreviews }
               </h2>
               <div className="mt-7 grid grid-cols-1 gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-4">
                 {postdocs.map((member) => (
-                  <PortraitGridCard key={member.name} member={member} previews={previews} />
+                  <PortraitGridCard key={member.name} member={member} />
                 ))}
               </div>
             </section>
@@ -292,7 +265,7 @@ export default function MembersPage({ previews }: { previews: MoleculePreviews }
               </h2>
               <div className="mt-7 grid grid-cols-1 gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-4">
                 {researchers.map((member) => (
-                  <PortraitGridCard key={member.name} member={member} previews={previews} />
+                  <PortraitGridCard key={member.name} member={member} />
                 ))}
               </div>
             </section>
@@ -308,7 +281,6 @@ export default function MembersPage({ previews }: { previews: MoleculePreviews }
                   <PortraitGridCard
                     key={member.name}
                     member={member}
-                    previews={previews}
                     showGraduateRole
                   />
                 ))}
@@ -326,7 +298,6 @@ export default function MembersPage({ previews }: { previews: MoleculePreviews }
                   <PortraitGridCard
                     key={member.name}
                     member={member}
-                    previews={previews}
                   />
                 ))}
               </div>
@@ -343,7 +314,6 @@ export default function MembersPage({ previews }: { previews: MoleculePreviews }
                   <PortraitGridCard
                     key={member.name}
                     member={member}
-                    previews={previews}
                   />
                 ))}
               </div>

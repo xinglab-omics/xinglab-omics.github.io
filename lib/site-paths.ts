@@ -1,4 +1,12 @@
+import imageManifest from "@/lib/image-manifest.json";
+
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+type ManifestEntry =
+  | { prefix: string; widths: number[]; width: number; height: number; format?: string; avif?: boolean }
+  | { url: string; format: "svg" };
+
+const manifest = imageManifest as Record<string, ManifestEntry>;
 
 export function withBasePath(path: string) {
   if (!basePath || !path.startsWith("/") || path === basePath || path.startsWith(`${basePath}/`)) {
@@ -12,7 +20,15 @@ export function withBasePath(path: string) {
   return `${basePath}${path}`;
 }
 
-export const labMarkSrc = withBasePath("/images/branding/xing-lab-mark.svg");
+export function resolveImageVariantUrl(path: string) {
+  const entry = manifest[path];
+  if (entry && "url" in entry) {
+    return withBasePath(entry.url);
+  }
+  return withBasePath(path);
+}
+
+export const labMarkSrc = resolveImageVariantUrl("/images/branding/xing-lab-mark.svg");
 
 // Exported pages are directories. Request their canonical URL in a single round trip.
 export function staticPageHref(href: string) {

@@ -32,8 +32,16 @@
   font-style: italic;
   font-weight: 300 700;
   font-display: swap;
+  src: url("./fonts/newsreader-italic-amp.woff2") format("woff2");
+  unicode-range: U+0026;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
   src: url("./fonts/newsreader-italic-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range: U+0000-0025, U+0027-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "DM Sans";
@@ -50,6 +58,24 @@
   font-display: swap;
   src: url("./fonts/dm-sans-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Roboto");
+  size-adjust: 105.8%;
+  ascent-override: 93.76%;
+  descent-override: 29.3%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-02FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia"), local("Times New Roman"), local("Noto Serif");
+  size-adjust: 96.06%;
+  ascent-override: 76.51%;
+  descent-override: 27.59%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-02FF, U+2000-206F;
 }
 
 @layer components {
@@ -165,8 +191,8 @@
 
 :root {
   color-scheme: light;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", "DM Sans Fallback", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Newsreader", "Newsreader Fallback", Georgia, "Times New Roman", serif;
   --page-max: 104rem;
   --page-gutter: clamp(1.25rem, 3vw, 3.25rem);
   --rgb-paper: 246 247 245;

@@ -3,8 +3,10 @@ import { preload } from "react-dom";
 import imageManifest from "@/lib/image-manifest.json";
 import { withBasePath } from "@/lib/site-paths";
 
-type Rendition = { prefix: string; widths: number[]; width: number; height: number; format?: string; avif?: boolean };
-const renditions: Record<string, Rendition> = imageManifest;
+type RasterRendition = { prefix: string; widths: number[]; width: number; height: number; format?: string; avif?: boolean };
+type SvgRendition = { url: string; format: string };
+type Rendition = RasterRendition | SvgRendition;
+const renditions = imageManifest as Record<string, Rendition>;
 
 type SiteImageProps = Omit<ComponentProps<"img">, "src" | "alt" | "srcSet"> & {
   src: string;
@@ -12,7 +14,21 @@ type SiteImageProps = Omit<ComponentProps<"img">, "src" | "alt" | "srcSet"> & {
 };
 
 export function SiteImage({ src, alt, sizes, width, height, loading = "lazy", ...props }: SiteImageProps) {
-  const image = renditions[src];
+  const entry = renditions[src];
+  if (entry && "url" in entry) {
+    return (
+      <img
+        {...props}
+        src={withBasePath(entry.url)}
+        width={width}
+        height={height}
+        alt={alt}
+        loading={loading}
+        decoding="async"
+      />
+    );
+  }
+  const image = entry;
   const fallbackFormat = image?.format ?? "webp";
   const variant = (w: number, format: string) => withBasePath(`${image.prefix}-${w}.${format}`);
   const srcSet = (format: string) => image.widths.map(w => `${variant(w, format)} ${w}w`).join(", ");

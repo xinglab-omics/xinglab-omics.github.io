@@ -1,7 +1,4 @@
-"use client";
-
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
 import { SiteImage } from "@/components/SiteImage";
 import type { PaperSpotlight, Publication } from "@/lib/content";
 import { staticPageHref, withBasePath } from "@/lib/site-paths";
@@ -19,67 +16,59 @@ function publicationHref(publication: Publication) {
   return staticPageHref("/publications");
 }
 
-function getScrollStops(el: HTMLElement): number[] {
-  const maxScroll = Math.max(Math.round(el.scrollWidth - el.clientWidth), 0);
-  if (maxScroll <= 4) return [0];
-
-  const cards = Array.from(el.querySelectorAll<HTMLElement>("[data-rail-card]"));
-  const cardWidth = cards[0]?.offsetWidth ?? el.clientWidth * 0.45;
-  const stops: number[] = [0];
-
-  for (const card of cards.slice(1)) {
-    const target = Math.round(card.offsetLeft);
-    // Keep card anchor only if it advances meaningfully and won't leave a tiny leftover nudge before the end-card
-    if (target > stops[stops.length - 1] + 24 && maxScroll - target > cardWidth * 0.45) {
-      stops.push(target);
-    }
+const featuredRailScript = `{
+  const root = document.querySelector("[data-papers-rail-section]");
+  const rail = root?.querySelector("[data-papers-rail]");
+  if (root && rail) {
+    const prevBtns = Array.from(root.querySelectorAll("[data-rail-prev]"));
+    const nextBtns = Array.from(root.querySelectorAll("[data-rail-next]"));
+    const fadeLeft = root.querySelector('[data-rail-fade="left"]');
+    const fadeRight = root.querySelector('[data-rail-fade="right"]');
+    const progressBar = root.querySelector("[data-rail-progress]");
+    const getStops = () => {
+      const maxScroll = Math.max(Math.round(rail.scrollWidth - rail.clientWidth), 0);
+      if (maxScroll <= 4) return [0];
+      const cards = Array.from(rail.querySelectorAll("[data-rail-card]"));
+      const cardWidth = cards[0]?.offsetWidth ?? rail.clientWidth * 0.45;
+      const stops = [0];
+      for (const card of cards.slice(1)) {
+        const target = Math.round(card.offsetLeft);
+        if (target > stops[stops.length - 1] + 24 && maxScroll - target > cardWidth * 0.45) stops.push(target);
+      }
+      if (maxScroll - stops[stops.length - 1] > 8) stops.push(maxScroll);
+      return stops;
+    };
+    const sync = () => {
+      const maxScroll = Math.max(rail.scrollWidth - rail.clientWidth, 0);
+      const canLeft = rail.scrollLeft > 4;
+      const canRight = rail.scrollLeft < maxScroll - 4;
+      const progress = maxScroll > 0 ? rail.scrollLeft / maxScroll : 0;
+      prevBtns.forEach((b) => { b.disabled = !canLeft; });
+      nextBtns.forEach((b) => { b.disabled = !canRight; });
+      if (fadeLeft) fadeLeft.dataset.visible = canLeft ? "true" : "false";
+      if (fadeRight) fadeRight.dataset.visible = canRight ? "true" : "false";
+      if (progressBar) progressBar.style.transform = "translateX(" + (progress * 150).toFixed(1) + "%)";
+    };
+    const scrollByDir = (dir) => {
+      const stops = getStops();
+      const current = rail.scrollLeft;
+      const target = dir === 1
+        ? (stops.find((pos) => pos > current + 8) ?? stops[stops.length - 1])
+        : ([...stops].reverse().find((pos) => pos < current - 8) ?? 0);
+      rail.scrollTo({ left: target, behavior: "smooth" });
+    };
+    prevBtns.forEach((b) => b.addEventListener("click", () => scrollByDir(-1)));
+    nextBtns.forEach((b) => b.addEventListener("click", () => scrollByDir(1)));
+    rail.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync, { passive: true });
+    sync();
   }
-
-  if (maxScroll - stops[stops.length - 1] > 8) {
-    stops.push(maxScroll);
-  }
-
-  return stops;
-}
+}`;
 
 export function FeaturedPapersRail({
   spotlights,
   totalPublications
 }: FeaturedPapersRailProps) {
-  const railRef = useRef<HTMLDivElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
-  const [railProgress, setRailProgress] = useState(0);
-
-  const syncRailScroll = useCallback(() => {
-    const el = railRef.current;
-    if (!el) return;
-    const maxScroll = Math.max(el.scrollWidth - el.clientWidth, 0);
-    setCanScrollLeft(el.scrollLeft > 4);
-    setCanScrollRight(el.scrollLeft < maxScroll - 4);
-    setRailProgress(maxScroll > 0 ? el.scrollLeft / maxScroll : 0);
-  }, []);
-
-  useEffect(() => {
-    syncRailScroll();
-    window.addEventListener("resize", syncRailScroll);
-    return () => window.removeEventListener("resize", syncRailScroll);
-  }, [syncRailScroll]);
-
-  const scrollRailBy = (direction: -1 | 1) => {
-    const el = railRef.current;
-    if (!el) return;
-    const stops = getScrollStops(el);
-    const current = el.scrollLeft;
-
-    const target =
-      direction === 1
-        ? (stops.find((pos) => pos > current + 8) ?? stops[stops.length - 1])
-        : ([...stops].reverse().find((pos) => pos < current - 8) ?? 0);
-
-    el.scrollTo({ left: target, behavior: "smooth" });
-  };
-
   if (spotlights.length === 0) {
     return null;
   }
@@ -87,7 +76,10 @@ export function FeaturedPapersRail({
   const allPublicationsHref = staticPageHref("/publications");
 
   return (
-    <section className="border-b border-line bg-white py-14 sm:py-18 lg:py-20">
+    <section
+      data-papers-rail-section=""
+      className="border-b border-line bg-white py-14 sm:py-18 lg:py-20"
+    >
       <div className="page-shell">
         {/* Section Header */}
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 lg:mb-10">
@@ -110,14 +102,10 @@ export function FeaturedPapersRail({
           {/* Left Floating Arrow */}
           <button
             type="button"
-            onClick={() => scrollRailBy(-1)}
-            disabled={!canScrollLeft}
+            data-rail-prev=""
+            disabled
             aria-label="Scroll featured publications left"
-            className={`absolute top-[clamp(112px,10.2vw,160px)] left-2 z-20 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-ink/20 bg-white text-ink shadow-[0_10px_28px_-6px_rgba(23,25,23,0.24)] transition-all duration-200 hover:scale-105 hover:border-fudan/45 hover:text-fudan active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fudan md:inline-flex lg:size-12 xl:-left-5 ${
-              canScrollLeft
-                ? "opacity-100"
-                : "pointer-events-none scale-95 opacity-0"
-            }`}
+            className="absolute top-[clamp(112px,10.2vw,160px)] left-2 z-20 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-ink/20 bg-white text-ink opacity-100 shadow-[0_10px_28px_-6px_rgba(23,25,23,0.24)] transition-all duration-200 hover:scale-105 hover:border-fudan/45 hover:text-fudan active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fudan disabled:pointer-events-none disabled:scale-95 disabled:opacity-0 md:inline-flex lg:size-12 xl:-left-5"
           >
             <ChevronLeft aria-hidden="true" size={22} strokeWidth={1.95} />
           </button>
@@ -125,35 +113,30 @@ export function FeaturedPapersRail({
           {/* Right Floating Arrow */}
           <button
             type="button"
-            onClick={() => scrollRailBy(1)}
-            disabled={!canScrollRight}
+            data-rail-next=""
+            disabled
             aria-label="Scroll featured publications right"
-            className={`absolute top-[clamp(112px,10.2vw,160px)] right-2 z-20 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-ink/20 bg-white text-ink shadow-[0_10px_28px_-6px_rgba(23,25,23,0.24)] transition-all duration-200 hover:scale-105 hover:border-fudan/45 hover:text-fudan active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fudan md:inline-flex lg:size-12 xl:-right-5 ${
-              canScrollRight
-                ? "opacity-100"
-                : "pointer-events-none scale-95 opacity-0"
-            }`}
+            className="absolute top-[clamp(112px,10.2vw,160px)] right-2 z-20 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-ink/20 bg-white text-ink opacity-100 shadow-[0_10px_28px_-6px_rgba(23,25,23,0.24)] transition-all duration-200 hover:scale-105 hover:border-fudan/45 hover:text-fudan active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fudan disabled:pointer-events-none disabled:scale-95 disabled:opacity-0 md:inline-flex lg:size-12 xl:-right-5"
           >
             <ChevronRight aria-hidden="true" size={22} strokeWidth={1.95} />
           </button>
 
           {/* Subtle Side Edge Fades */}
-          {canScrollLeft ? (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-16 bg-gradient-to-r from-white via-white/65 to-transparent md:block"
-            />
-          ) : null}
-          {canScrollRight ? (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-20 bg-gradient-to-l from-white via-white/70 to-transparent md:block"
-            />
-          ) : null}
+          <div
+            data-rail-fade="left"
+            data-visible="false"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-16 bg-gradient-to-r from-white via-white/65 to-transparent data-[visible=true]:md:block"
+          />
+          <div
+            data-rail-fade="right"
+            data-visible="false"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-20 bg-gradient-to-l from-white via-white/70 to-transparent data-[visible=true]:md:block"
+          />
 
           <div
-            ref={railRef}
-            onScroll={syncRailScroll}
+            data-papers-rail=""
             className="no-scrollbar flex snap-x snap-proximity items-stretch gap-6 overflow-x-auto pb-2 sm:gap-7 lg:gap-9"
           >
             {spotlights.map((spotlight, index) => {
@@ -164,7 +147,7 @@ export function FeaturedPapersRail({
               return (
                 <article
                   key={`${publication.title}-rail-${index}`}
-                  data-rail-card
+                  data-rail-card=""
                   className="group relative flex w-[82vw] shrink-0 snap-start flex-col focus-within:outline-none sm:w-[68vw] md:w-[calc((100%-1.75rem)/2.16)] lg:w-[calc((100%-2.25rem)/2.24)]"
                 >
                   <figure
@@ -175,7 +158,7 @@ export function FeaturedPapersRail({
                       <SiteImage
                         src={spotlight.image}
                         alt={`Representative figure for ${publication.title}`}
-                        loading="eager"
+                        loading="lazy"
                         sizes="(min-width: 1280px) 680px, (min-width: 768px) 46vw, 88vw"
                         className="h-full w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.018]"
                       />
@@ -266,10 +249,11 @@ export function FeaturedPapersRail({
         <div className="mt-6 flex items-center justify-between gap-4">
           <div className="h-[2px] w-36 overflow-hidden rounded-full bg-ink/10 sm:w-44">
             <div
+              data-rail-progress=""
               className="h-full rounded-full bg-fudan transition-transform duration-150 ease-out"
               style={{
                 width: "40%",
-                transform: `translateX(${(railProgress * 150).toFixed(1)}%)`
+                transform: "translateX(0.0%)"
               }}
             />
           </div>
@@ -277,8 +261,8 @@ export function FeaturedPapersRail({
           <div className="flex items-center gap-2 md:hidden">
             <button
               type="button"
-              onClick={() => scrollRailBy(-1)}
-              disabled={!canScrollLeft}
+              data-rail-prev=""
+              disabled
               aria-label="Scroll featured publications left"
               className="inline-flex size-9 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-ink/35 hover:text-fudan disabled:opacity-35"
             >
@@ -286,8 +270,8 @@ export function FeaturedPapersRail({
             </button>
             <button
               type="button"
-              onClick={() => scrollRailBy(1)}
-              disabled={!canScrollRight}
+              data-rail-next=""
+              disabled
               aria-label="Scroll featured publications right"
               className="inline-flex size-9 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-ink/35 hover:text-fudan disabled:opacity-35"
             >
@@ -296,6 +280,7 @@ export function FeaturedPapersRail({
           </div>
         </div>
       </div>
+      <script dangerouslySetInnerHTML={{ __html: featuredRailScript }} />
     </section>
   );
 }

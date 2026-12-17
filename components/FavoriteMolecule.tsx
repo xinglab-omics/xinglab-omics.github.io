@@ -1,6 +1,6 @@
 import { Heart, X } from "lucide-react";
 import type { FavoriteMolecule as FavoriteMoleculeData } from "@/lib/content";
-import { withBasePath } from "@/lib/site-paths";
+import { resolveImageVariantUrl } from "@/lib/site-paths";
 
 // Same sage dot grid as the homepage quiz band.
 const dotGrid = {
@@ -32,7 +32,6 @@ function MoleculeIcon({ className }: { className?: string }) {
 type FavoriteMoleculeProps = {
   molecule: FavoriteMoleculeData;
   owner: string;
-  preview?: string;
   popoverAlign?: "left" | "right";
 };
 
@@ -40,10 +39,9 @@ type FavoriteMoleculeProps = {
 export function FavoriteMolecule({
   molecule,
   owner,
-  preview,
   popoverAlign = "right"
 }: FavoriteMoleculeProps) {
-  const structureSrc = withBasePath(molecule.structure);
+  const structureSrc = resolveImageVariantUrl(molecule.structure);
   const alignClass =
     popoverAlign === "left"
       ? "sm:left-0 sm:right-auto sm:translate-x-0"
@@ -71,7 +69,15 @@ export function FavoriteMolecule({
           Favorite molecule
         </span>
         <span className="flex h-32 items-center justify-center px-4 py-3" style={dotGrid}>
-          <img src={preview ?? structureSrc} loading={preview ? "eager" : "lazy"} alt="" width={320} height={220} className="h-auto max-h-full w-auto max-w-full" />
+          <img
+            src={structureSrc}
+            loading="lazy"
+            decoding="async"
+            alt=""
+            width={320}
+            height={220}
+            className="h-auto max-h-full w-auto max-w-full"
+          />
         </span>
         <span className="block px-4 py-2 text-[11px] text-muted">Click to enlarge</span>
       </span>
@@ -81,20 +87,44 @@ export function FavoriteMolecule({
 
 const openStructure = `{
   const dialog = document.getElementById("favorite-molecule-dialog");
+  const warmed = new Set();
+  const warm = (url) => {
+    if (!url || warmed.has(url)) return;
+    warmed.add(url);
+    fetch(url, { priority: "low", credentials: "same-origin" }).catch(() => {});
+  };
+  const ensure = (event) => {
+    const link = event.target.closest?.("a[data-molecule]");
+    if (!link) return;
+    const img = link.parentElement?.querySelector("img");
+    if (img) img.loading = "eager";
+    warm(link.getAttribute("href"));
+  };
+  document.addEventListener("pointerenter", ensure, true);
+  document.addEventListener("focusin", ensure);
+  document.addEventListener("touchstart", ensure, { passive: true, capture: true });
   document.addEventListener("click", (event) => {
     const link = event.target.closest?.("a[data-molecule]");
-    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog?.showModal) return;
     event.preventDefault();
     const image = dialog.querySelector("img");
-    image.src = link.parentElement.querySelector("img").src;
+    image.src = link.getAttribute("href") || "";
     image.alt = "Structure of " + link.dataset.molecule;
     dialog.querySelector("[data-owner-label]").textContent = link.dataset.owner + "'s favorite molecule";
     dialog.querySelector("[data-molecule-label]").textContent = link.dataset.molecule;
     dialog.showModal();
   });
-  dialog.addEventListener("click", (event) => {
+  dialog?.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
+  window.addEventListener("load", () => {
+    if (navigator.connection?.saveData) return;
+    const run = () => {
+      document.querySelectorAll("a[data-molecule]").forEach((a) => warm(a.getAttribute("href")));
+    };
+    if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 2500 });
+    else setTimeout(run, 600);
+  }, { once: true });
 }`;
 
 export function MoleculeDialog() {

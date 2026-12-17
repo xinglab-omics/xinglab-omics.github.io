@@ -7,6 +7,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/prepare-images.mjs",
     "build": "next build",
+    "postbuild": "node scripts/postbuild-optimize.mjs",
     "start": "next start",
     "pretypecheck": "node scripts/prepare-images.mjs",
     "typecheck": "tsc --noEmit"

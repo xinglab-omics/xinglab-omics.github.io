@@ -418,7 +418,7 @@ Some visual and layout settings are outside content files:
 | File | What To Edit There |
 | --- | --- |
 | `app/globals.css` | Theme colors, especially `--color-paper`, `--color-fudan`, `--color-sage`, and `--color-line` |
-| `app/page.tsx` | Homepage section order, hero text, hero tags, and major section spacing |
+| `pages/index.tsx` | Homepage section order, hero text, hero tags, and major section spacing |
 | `components/HeroArtwork.tsx` | Homepage hero watercolor constellation artwork and subtle motion layer |
 | `components/HeroScrollAnimation.tsx` | Hero scroll animation direction, distance, scale, opacity, blur, and rotation |
 | `components/FeaturedPapersRail.tsx` | Featured papers carousel layout and controls |

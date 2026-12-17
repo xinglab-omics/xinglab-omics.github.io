@@ -48,10 +48,8 @@ export default function HomePage() {
     <>
       <section
         className="hero-section relative isolate overflow-hidden bg-paper"
-        data-hero-scroll
+        data-hero-scroll=""
       >
-        <HeroScrollAnimation />
-
         {/* Subtle botanical radial atmosphere behind the right scientific artwork */}
         <div
           aria-hidden="true"
@@ -150,6 +148,7 @@ export default function HomePage() {
 
         {/* Hero artwork stage (direct child of section so mix-blend-multiply composites seamlessly onto paper on both mobile and desktop) */}
         <HeroArtwork />
+        <HeroScrollAnimation />
       </section>
 
       <NewsTicker items={latestNewsItems} />
@@ -216,3 +215,5 @@ export default function HomePage() {
     </>
   );
 }
+
+export const config = { runtime: "nodejs", unstable_runtimeJS: false };

@@ -7,9 +7,13 @@ const nextConfig = {
   basePath,
   assetPrefix: basePath ? `${basePath}/` : undefined,
   experimental: {
-    inlineCss: true, // App Router
     // Next's Pages Router loads the Critters API, provided by the maintained Beasties fork.
-    optimizeCss: process.env.NODE_ENV === "production" && { inlineThreshold: 48 * 1024 }
+    // Inline the entire minified stylesheet (including @font-face) so every page renders with zero external CSS waterfall.
+    optimizeCss: process.env.NODE_ENV === "production" && {
+      inlineThreshold: 96 * 1024,
+      inlineFonts: false,
+      preloadFonts: false
+    }
   },
   images: {
     unoptimized: true,
