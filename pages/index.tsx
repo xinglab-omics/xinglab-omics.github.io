@@ -100,7 +100,7 @@ export default function HomePage() {
             </h1>
 
             <p className="hero-enter-delay-1 mt-7 max-w-[33rem] text-[clamp(1.03rem,1.2vw,1.2rem)] leading-[1.64] tracking-[-0.01em] text-ink/75 [text-wrap:pretty]">
-              We aim to map the full landscape of small molecules in our bodies, and understand how food, microbes, and the environment shape them.
+              We aim to map the full landscape of small molecules in our bodies and understand how food, microbes, and the environment shape them.
             </p>
 
             <div className="hero-enter-delay-2 mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">

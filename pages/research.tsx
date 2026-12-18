@@ -28,6 +28,12 @@ function relatedPublications(area: ResearchArea) {
     .filter((publication): publication is Publication => Boolean(publication));
 }
 
+ResearchPage.metadata = {
+  title: "Research | Xing Lab",
+  description:
+    "Xing Lab research directions in mass spectrometry informatics, repository-scale public data mining, and microbial metabolism of xenobiotics."
+};
+
 export default function ResearchPage() {
   return (
     <>

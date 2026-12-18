@@ -93,6 +93,12 @@ function renderServiceItem(item: string) {
   );
 }
 
+ShipeiXingPage.metadata = {
+  title: "Shipei Xing | Xing Lab",
+  description:
+    "Biography, appointments, education, honors, and academic service of Shipei Xing, Assistant Professor at Fudan University."
+};
+
 export default function ShipeiXingPage() {
   const experienceAndEducation = [...piProfile.experience, ...piProfile.education];
   const serviceItems = piProfile.service.map((item) => ({

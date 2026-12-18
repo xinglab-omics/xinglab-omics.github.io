@@ -25,6 +25,12 @@ function itemYear(date: string) {
 
 const newsYears = Array.from(new Set(newsItems.map((item) => itemYear(item.date))));
 
+NewsPage.metadata = {
+  title: "News | Xing Lab",
+  description:
+    "Latest lab news, openings, publications, and awards from Xing Lab at Fudan University."
+};
+
 export default function NewsPage() {
   const leadImageItem = newsItems.slice(0, 2).find((item) => item.image);
 

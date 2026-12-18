@@ -191,6 +191,12 @@ function renderVenue(publication: Publication) {
   );
 }
 
+PublicationsPage.metadata = {
+  title: "Publications | Xing Lab",
+  description:
+    "Highlighted papers, peer-reviewed journal articles, and preprints from Xing Lab at Fudan University."
+};
+
 export default function PublicationsPage() {
   return (
     <>
@@ -202,7 +208,7 @@ export default function PublicationsPage() {
             <>
               For citation metrics and profile updates, please see{" "}
               <a href={googleScholarLink.href} className="font-semibold text-fudan transition hover:text-ink">
-                Shipei Xing&apos;s Google Scholar
+                Shipei Xing&apos;s Google Scholar profile
               </a>
               .
             </>

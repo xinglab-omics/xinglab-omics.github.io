@@ -3,7 +3,7 @@ import { staticPageHref } from "@/lib/site-paths";
 
 NotFoundPage.metadata = {
   title: "Page Not Found | Xing Lab",
-  description: "The requested page could not be found on Xing Lab."
+  description: "The requested page could not be found on the Xing Lab website."
 };
 
 export default function NotFoundPage() {

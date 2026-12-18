@@ -217,6 +217,12 @@ function PortraitGridCard({
   );
 }
 
+MembersPage.metadata = {
+  title: "Team | Xing Lab",
+  description:
+    "Meet the principal investigator, graduate students, and undergraduate researchers of Xing Lab at Fudan University."
+};
+
 export default function MembersPage() {
   const piMembers = members.filter((member) => member.group === "Principal Investigator");
   const postdocs = members.filter((member) => !member.isOpenPosition && member.group === "Postdocs");
@@ -234,7 +240,7 @@ export default function MembersPage() {
       <PageIntro
         eyebrow="Our Team"
         title="All Members"
-        description="We aim to build a diverse group of researchers working across metabolomics/exposomics, computation, and biochemistry."
+        description="We aim to build a diverse group of researchers working across metabolomics, exposomics, computation, and biochemistry."
       />
 
       <section className="reading-shell pb-16 pt-10 lg:pb-20 lg:pt-12">

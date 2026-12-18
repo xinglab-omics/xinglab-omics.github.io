@@ -2,7 +2,7 @@ import { piProfile } from "./profile";
 import type { ContactInfo } from "./types";
 
 export const contactInfo: ContactInfo = {
-  institution: "Department of Environmental Science & Engineering, Fudan University",
+  institution: "Department of Environmental Science and Engineering, Fudan University",
   address: "Shanghai, China",
   email: piProfile.email,
   subjectFormat: "XingLab Application - [Position] - [Your Name]",
@@ -24,7 +24,7 @@ export const contactInfo: ContactInfo = {
     },
     {
       role: "Undergraduate Students",
-      note: "Welcome for research training, thesis projects, or internships. We especially value students who can commit continuously over multiple semesters."
+      note: "We welcome undergraduates for research training, thesis projects, and internships. We especially value students who can commit continuously over multiple semesters."
     },
     {
       role: "Research Assistants",

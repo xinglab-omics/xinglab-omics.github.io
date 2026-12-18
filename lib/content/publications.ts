@@ -62,7 +62,7 @@ export const publications: Publication[] = [
   {
     title: "Structure-centric searching enables global mapping of the public metabolome",
     authors:
-      "Yasin El Abiead, Jeong In Seo, Vincent Charron-Lamoureux, Michael Strobel, Wilhan Donizete Gonçalves Nunes, Haoqi Nina Zhao, Kine Eide Kvitne, Simone Zuffa, Helena Mannochio-Russo, Harsha Gouda, Cristina Bez, Abubaker Patan, Shipei Xing, Jasmine Zemlin, Ipsita Mohany, Julius Agongo, Andres Mauricio Caraballo Rodriguez, Lindsey A. Burnett, Victoria Deleray, Abzer K. Pakkir Shah, Jarmo-Charles Kalinski, Daniel Petras, Nikiforos Alygizakis, Jeremy Carver, Ozgur Yurekten, Thomas Payne, Eoin Fahy, Shankar Subramaniam, Juan Antonio Vizcaíno, Mingxun Wang, Pieter C. Dorrestein",
+      "Yasin El Abiead, Jeong In Seo, Vincent Charron-Lamoureux, Michael Strobel, Wilhan Donizete Gonçalves Nunes, Haoqi Nina Zhao, Kine Eide Kvitne, Simone Zuffa, Helena Mannochio-Russo, Harsha Gouda, Cristina Bez, Abubaker Patan, Shipei Xing, Jasmine Zemlin, Ipsita Mohanty, Julius Agongo, Andres Mauricio Caraballo Rodriguez, Lindsey A. Burnett, Victoria Deleray, Abzer K. Pakkir Shah, Jarmo-Charles Kalinski, Daniel Petras, Nikiforos Alygizakis, Jeremy Carver, Ozgur Yurekten, Thomas Payne, Eoin Fahy, Shankar Subramaniam, Juan Antonio Vizcaíno, Mingxun Wang, Pieter C. Dorrestein",
     venue: "Nature Biotechnology",
     year: 2026,
     url: "https://www.nature.com/articles/s41587-026-03082-8",
@@ -95,7 +95,7 @@ export const publications: Publication[] = [
   {
     title: "A searchable metadata network graph for microbiome metabolomics",
     authors:
-      "Vincent Charron-Lamoureux, Shipei Xing, Abubaker Patan, Corinn Walker, Ricardo-Almada Monter, Yasin El Abiead, Haoqi Nina Zhao, Lucas Patel, Yuhan Weng, Antonio Gonzalez, Gail Ackermann, Victoria Deleray, Vishant Gandhi, Ipsita Mohanty, Andres Mauricio Caraballo-Rodriguez, Kine Eide Kvitne, Simone Zuffa, Annabelle Norman, Anthony Martin, Loryn Chin, Rocio Paz-Gonzalez, Marta Sala-Climent, Nadia Suryawinata, Jasmine Zemlin, Harsha Gouda, Zhewen Hu, Grant Norton, Prajit Rajkumar, Anthony J. A. Molina, Jaclyn Bergstrom, Monae Pinner, Sadie Giddings, Allegra T. Aron, Liang Liang, Samira Dahesh, Santosh Lamichhane, Erin R. Reilly, Victor Nizet, Anna Skrip, April L. Lukowski, Selene F. H. Shore, Subhomitra Ghoshal, Melinda A. Engevik, Thomas D. Horvath, Simone Renwick, Julius Agongo, Maria L. Marco, Sarkis K. Mazmanian, Mingxun Wang, Heejung Yang, Daniel McDonald, Monica Guma, Evi Stegmann, Naybel Hernandez Perez, Paolo Stincone, Eric Kemen, Abzer Kelminal Pakkir Shah, Lars Bode, Daniel Petras, Dionicio Siegel, Manuela Raffatellu, Andrew D. Patterson, Suzanne Devkota, Adrian Jinich, Rob Knight, Karsten Zengler, Pieter C. Dorrestein",
+      "Vincent Charron-Lamoureux, Shipei Xing, Abubaker Patan, Corinn Walker, Ricardo Almada-Monter, Yasin El Abiead, Haoqi Nina Zhao, Lucas Patel, Yuhan Weng, Antonio Gonzalez, Gail Ackermann, Victoria Deleray, Vishant Gandhi, Ipsita Mohanty, Andres Mauricio Caraballo-Rodriguez, Kine Eide Kvitne, Simone Zuffa, Annabelle Norman, Anthony Martin, Loryn Chin, Rocio Paz-Gonzalez, Marta Sala-Climent, Nadia Suryawinata, Jasmine Zemlin, Harsha Gouda, Zhewen Hu, Grant Norton, Prajit Rajkumar, Anthony J. A. Molina, Jaclyn Bergstrom, Monae Pinner, Sadie Giddings, Allegra T. Aron, Liang Liang, Samira Dahesh, Santosh Lamichhane, Erin R. Reilly, Victor Nizet, Anna Skrip, April L. Lukowski, Selene F. H. Shore, Subhomitra Ghoshal, Melinda A. Engevik, Thomas D. Horvath, Simone Renwick, Julius Agongo, Maria L. Marco, Sarkis K. Mazmanian, Mingxun Wang, Heejung Yang, Daniel McDonald, Monica Guma, Evi Stegmann, Naybel Hernandez Perez, Paolo Stincone, Eric Kemen, Abzer Kelminal Pakkir Shah, Lars Bode, Daniel Petras, Dionicio Siegel, Manuela Raffatellu, Andrew D. Patterson, Suzanne Devkota, Adrian Jinich, Rob Knight, Karsten Zengler, Pieter C. Dorrestein",
     venue: "bioRxiv",
     year: 2026,
     url: "https://www.biorxiv.org/content/10.64898/2026.02.04.703849v1",
@@ -116,9 +116,9 @@ export const publications: Publication[] = [
     highlighted: true
   },
   {
-    title: "MS/MS Mass Spectrometry Filtering Tree for Bile Acid Regio-and Stereoisomer Annotation",
+    title: "MS/MS Mass Spectrometry Filtering Tree for Bile Acid Regio- and Stereoisomer Annotation",
     authors:
-      "Ipsita Mohanty, Shipei Xing, Vanessa Castillo, Julius Agongo, Abubaker Patan, Yasin El Abiead, Helena Mannochio-Russo, Wilhan D. Gonçalves Nunes, Jasmine Zemlin, Itzhak Mizrahi, Dionicio Siegel, Mingxun Wang, Lee R. Hagey, Pieter C. Dorrestein",
+      "Ipsita Mohanty, Shipei Xing, Vanessa Castillo, Julius Agongo, Abubaker Patan, Yasin El Abiead, Helena Mannochio-Russo, Wilhan D. Gonçalves Nunes, Jasmine Zemlin, Itzhak Mizrahi, Dionicio Siegel, Mingxun Wang, Lee R. Hagey, Pieter C. Dorrestein",
     venue: "Analytical Chemistry",
     year: 2026,
     url: "https://pubs.acs.org/doi/full/10.1021/acs.analchem.5c05677",
@@ -132,7 +132,7 @@ export const publications: Publication[] = [
       "Helena Mannochio-Russo, Wilhan D. Gonçalves Nunes, Shipei Xing, Fernanda de Oliveira, Andrés Mauricio Caraballo-Rodríguez, Paulo Wender Portal Gomes, Vincent Charron-Lamoureux, Julius Agongo, Nicole E. Avalon, Tammy Bui, Lucia Cancelada, Marc G. Chevrette, Andrés Cumsille, Moysés B. de Araújo, Marilyn De Graeve, Victoria Deleray, Mohamed S. Donia, Mutsawashe B. Dzveta, Yasin El Abiead, Ronald J. Ellis, Donald Franklin Jr, Neha Garg, Harsha Gouda, Claude Y. Hamany Djande, Anastasia Hiskia, Benjamin N. Ho, Chambers C. Hughes, Sunghoon Hwang, Sofia Iliakopoulou, Jennifer E. Iudicello, Alan K. Jarmusch, Triantafyllos Kaloudis, Irina Koester, Robert Konkel, Hector H. F. Koolen, Kine Eide Kvitne, Sabina Leanti La Rosa, Anny Lam, Santosh Lamichhane, Motseoa Lephatsi, Scott Letendre, Sarolt Magyari, Hanna Mazur-Marzec, Daniel McDonald, Ipsita Mohanty, Mónica Monge-Loría, David J. Moore, Thiago André Moura Veiga, Musiwalo S. Mulaudzi, Lerato Nephali, Griffith Nguyen, Martin Orságh, Abubaker Patan, Tomáš Pluskal, Phillip B. Pope, Lívia Soman de Medeiros, Paolo Stincone, Andrej Tekel, Sydney Thomas, Ralph R. Torres, Shirley M. Tsunoda, Fidele Tugizimana, Martijn van Faassen, Felipe Vasquez-Castro, Giovanni A. Vitale, Berenike C. Wagner, Crystal X. Wang, Sevasti-Kiriaki Zervou, Haoqi Nina Zhao, Simone Zuffa, Daniel Petras, Laura-Isobel McCall, Rob Knight, Mingxun Wang, Pieter C. Dorrestein",
     venue: "bioRxiv, in revision at Nature Microbiology",
     year: 2026,
-    url: "https://pubs.acs.org/doi/full/10.1021/acs.analchem.5c05677",
+    url: "https://doi.org/10.64898/2026.01.24.701521",
     coFirstAuthors: ["Helena Mannochio-Russo", "Wilhan D. Gonçalves Nunes"],
     correspondingAuthors: ["Helena Mannochio-Russo", "Pieter C. Dorrestein"],
     preprint: true,
@@ -155,7 +155,7 @@ export const publications: Publication[] = [
       "Julius Agongo, Harsha Gouda, Aubreyana McMaugh, Celeste Allaband, Seyedeh Mehrnaz Aghili, Marta Sala-Climent, Shipei Xing, Jennifer Cao, Jasmine Zemlin, Mingxun Wang, Kathleen Dorrestein, Tiffany Holt, Rob Knight, Brigid S. Boland, Monica Guma, Pieter C. Dorrestein",
     venue: "Analytical Chemistry",
     year: 2026,
-    url: "https://pubs.acs.org/doi/full/10.1021/acs.analchem.5c05301",
+    url: "https://doi.org/10.1021/acs.analchem.5c06769",
     correspondingAuthors: ["Pieter C. Dorrestein"],
     preprint: false,
     highlighted: false
@@ -174,7 +174,7 @@ export const publications: Publication[] = [
   {
     title: "Pan-Metabolomics Repository Mapping of the Carnitine Landscape",
     authors:
-      "Helena Mannochio-Russo, Patrick C. Ferreira, Kine Eide Kvitne, Abubaker Patan, Victoria Deleray, Julius Agongo, Harsha Gouda, Wilhan D. Goncalves Nunes, Shipei Xing, Jasmine Zemlin, Martijn van Faassen, Erin R. Reilly, Imhoi Koo, Andrew D. Patterson, Shirley M. Tsunoda, Mingxun Wang, Dionicio Siegel, Lindsey A. Burnett, Pieter C. Dorrestein",
+      "Helena Mannochio-Russo, Patrick C. Ferreira, Kine Eide Kvitne, Abubaker Patan, Victoria Deleray, Julius Agongo, Harsha Gouda, Wilhan D. Gonçalves Nunes, Shipei Xing, Jasmine Zemlin, Martijn van Faassen, Erin R. Reilly, Imhoi Koo, Andrew D. Patterson, Shirley M. Tsunoda, Mingxun Wang, Dionicio Siegel, Lindsey A. Burnett, Pieter C. Dorrestein",
     venue: "bioRxiv",
     year: 2026,
     url: "https://www.biorxiv.org/content/10.64898/2026.03.27.714844v1",
@@ -351,7 +351,7 @@ export const publications: Publication[] = [
   {
     title: "Paired microbiome and metabolome analyses associate bile acid changes with colorectal cancer progression",
     authors:
-      "Ting Fu, Tao Huan, Gibraan Rahman, Hui Zhi, Zhenjiang Xu, Tae Gyu Oh, Jian Guo, Sally Coulter, Anupriya Tripathi, Cameron Martino, Justin L. McCarville, Qiyun Zhu, Fritz Cayabyab, Brian Low, Mingxiao He, Shipei Xing, Fernando Vargas, T. Yu Ruth, Annette Atkins, Christopher Liddle, Janelle Ayres, Manuela Raffatellu, Pieter C. Dorrestein, Michael Downes, Rob Knight, Ronald M. Evans",
+      "Ting Fu, Tao Huan, Gibraan Rahman, Hui Zhi, Zhenjiang Xu, Tae Gyu Oh, Jian Guo, Sally Coulter, Anupriya Tripathi, Cameron Martino, Justin L. McCarville, Qiyun Zhu, Fritz Cayabyab, Brian Low, Mingxiao He, Shipei Xing, Fernando Vargas, Ruth T. Yu, Annette Atkins, Christopher Liddle, Janelle Ayres, Manuela Raffatellu, Pieter C. Dorrestein, Michael Downes, Rob Knight, Ronald M. Evans",
     venue: "Cell Reports",
     year: 2023,
     url: "https://doi.org/10.1016/j.celrep.2023.112997",
@@ -422,7 +422,7 @@ export const publications: Publication[] = [
     highlighted: false
   },
   {
-    title: "JPA: joint metabolic feature extraction increases the depth of chemical coverage for LC-MS-Based metabolomics and exposomics",
+    title: "JPA: joint metabolic feature extraction increases the depth of chemical coverage for LC-MS-based metabolomics and exposomics",
     authors: "Jian Guo, Sam Shen, Min Liu, Chenjingyi Wang, Brian Low, Ying Chen, Yaxi Hu, Shipei Xing, Huaxu Yu, Yu Gao, Mingliang Fang, Tao Huan",
     venue: "Metabolites",
     year: 2022,
@@ -463,7 +463,7 @@ export const publications: Publication[] = [
     highlighted: false
   },
   {
-    title: "Global-scale metabolomic profiling of human hair for simultaneous monitoring of endogenous metabolome, short-and long-term exposome",
+    title: "Global-scale metabolomic profiling of human hair for simultaneous monitoring of endogenous metabolome, short- and long-term exposome",
     authors: "Ying Chen, Jian Guo, Shipei Xing, Huaxu Yu, Tao Huan",
     venue: "Frontiers in Chemistry",
     year: 2021,

@@ -235,7 +235,7 @@ export const guideContent: GuideContent = {
           bullets: [
             "Upon publication (or preprint release when appropriate), deposit raw LC-MS/MS datasets in public metabolomics repositories such as MassIVE/GNPS, MetaboLights, or Metabolomics Workbench, and include accession IDs in the manuscript.",
             "Curate complete, standardized sample metadata (for example, in ReDU-compatible format) so public datasets can be meaningfully reused by the broader community.",
-            "Deposit newly verified reference MS/MS spectra to public libraries (such as GNPS) and record Universal Spectrum Identifiers (USIs) for key spectra when applicable."
+            "Deposit newly verified reference MS/MS spectra in public libraries (such as GNPS) and record Universal Spectrum Identifiers (USIs) for key spectra when applicable."
           ]
         }
       ]
@@ -340,7 +340,7 @@ export const guideContent: GuideContent = {
         {
           title: "Outline components",
           bullets: [
-            "Abstract: a concise 5-10 sentence summary of the whole paper, including context, gap, approach, main result, and significance.",
+            "Abstract: a concise 5–10 sentence summary of the whole paper, including context, gap, approach, main result, and significance.",
             "Introduction: a paragraph-level plan explaining the broad problem, the specific question, what has been done before, why this work is different or better, and the main contributions.",
             "Results: a list of key figures and tables. Draft captions early so each figure has a clear standalone message.",
             "Discussion: key interpretations, important limitations, broader conclusions supported by the data, and future directions.",
@@ -354,7 +354,7 @@ export const guideContent: GuideContent = {
             "Calibrate claims carefully: always distinguish experimentally confirmed identifications (for example, authentic standards / MSI Level 1) from putative spectral library matches, molecular networking analogs, or computational predictions.",
             "Use a reference manager (such as Zotero) from the first draft rather than formatting citations manually.",
             "Use comments and tracked changes as a learning process rather than a checklist to accept mechanically.",
-            "When sending a manuscript draft to the PI, use a clear file name with the project name, your name initials, and date, for example: ProjectName_SX_20260901.docx."
+            "When sending a manuscript draft to the PI, use a clear file name with the project name, your initials, and date, for example: ProjectName_SX_20260901.docx."
           ]
         },
         {
@@ -403,7 +403,7 @@ export const guideContent: GuideContent = {
               { text: "Less is more.", strong: true }
             ],
             "Use Arial (or Helvetica) throughout the figure, including labels, legends, annotations, and panel letters (a, b, c...).",
-            "At the final printed size, most text should be 4-10 pt.",
+            "At the final printed size, most text should be 5–10 pt.",
             "Use consistent font size, line width, marker size, color palette, panel labels, and chemical structure style across all panels.",
             "Captions should state what is shown, the sample size, how summary statistics and error bars are defined (for example, mean ± s.d. or median and IQR), the statistical test, and exact p-values if applicable."
           ]
@@ -431,7 +431,7 @@ export const guideContent: GuideContent = {
             "Generate quantitative plots programmatically in Python or R whenever possible (we generally prefer Python). Programmatic plotting matters because data may update, analyses may need to be rerun, and figures often need to be reproduced during revision. Avoid making plots manually in Excel or Prism.",
             "Keep plotting code, processed data, and exported figure files together.",
             [
-              "For a practical introduction to data visualization, this is a great resource: ",
+              "For a practical introduction to data visualization, see ",
               {
                 label: "From Data to Viz",
                 href: "https://www.data-to-viz.com/"
@@ -1155,7 +1155,7 @@ const figuresSectionZh: GuideSection = {
           { text: "少即是多（Less is more）。", strong: true }
         ],
         "整张图统一使用 Arial（或 Helvetica）字体，包括坐标轴标签、图例、注释与子图编号（a, b, c…）。",
-        "在最终印刷尺寸下，大多数文字字号应控制在 4–10 pt。",
+        "在最终印刷尺寸下，大多数文字字号应控制在 5–10 pt。",
         "同一组图中的所有子图（panel）应保持字号、线宽、点大小、配色方案、编号样式与化学结构风格一致。",
         "图注应写明展示内容、样本量、统计汇总量与误差棒定义（如均值 ± 标准差或中位数与四分位距）、统计检验方法，并在适用时给出精确 p 值。"
       ]

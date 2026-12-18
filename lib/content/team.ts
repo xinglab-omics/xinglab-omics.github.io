@@ -87,7 +87,7 @@ export const members: Member[] = [
     chineseName: "林子轩",
     group: "Master's Students",
     bio:
-      "Zixuan is currently pursuing an undergraduate degree in Energy and Power Engineering. His research interests lie in machine learning and data-driven modeling, with a future focus on mass spectrometry informatics and computational analysis of small-molecule metabolomics data.",
+      "Zixuan is currently pursuing an undergraduate degree in Energy and Power Engineering. His research interests lie in machine learning and data-driven modeling, and he plans to focus on mass spectrometry informatics and computational analysis of small-molecule metabolomics data.",
     image: "/images/profiles/Zixuan_Lin.jpg",
     joinedLabel: "Incoming Master's Student (September 2027)",
     favoriteMolecule: { name: "Phenethyl alcohol", structure: structure("phenethyl-alcohol") },
@@ -98,7 +98,7 @@ export const members: Member[] = [
     chineseName: "唐瑞泽",
     group: "Undergraduate Students",
     bio:
-      "Ruize Tang is a student in the 2025 Elite Program in the Department of Environmental Science and Engineering at Fudan University.",
+      "Ruize is an undergraduate student in the 2025 Elite Program in the Department of Environmental Science and Engineering at Fudan University.",
     email: "25300740025@m.fudan.edu.cn",
     image: "/images/profiles/Ruize_Tang.jpg",
     joinedDate: "September 2026",
@@ -110,7 +110,7 @@ export const members: Member[] = [
     chineseName: "章轲涵",
     group: "Undergraduate Students",
     bio:
-      "Kehan Zhang is an undergraduate student in the School of Life Sciences at Fudan University, majoring in Biological Sciences (2025 cohort).",
+      "Kehan is an undergraduate student in the School of Life Sciences at Fudan University, majoring in Biological Sciences (2025 cohort).",
     email: "25340700031@m.fudan.edu.cn",
     image: "/images/profiles/Kehan_Zhang.png",
     joinedDate: "September 2026",
@@ -122,7 +122,7 @@ export const members: Member[] = [
     chineseName: "尹蓝希",
     group: "Undergraduate Students",
     bio:
-      "Lanxi Yin is an undergraduate student in the Department of Environmental Science and Engineering at Fudan University (2026 cohort).",
+      "Lanxi is an undergraduate student in the Department of Environmental Science and Engineering at Fudan University (2026 cohort).",
     email: "26300740051@m.fudan.edu.cn",
     image: "/images/profiles/Lanxi_Yin.jpg",
     joinedDate: "November 2026",
@@ -133,7 +133,7 @@ export const members: Member[] = [
     chineseName: "邢蓬宇",
     group: "Undergraduate Students",
     bio:
-      "Pengyu Xing is an undergraduate student majoring in Environmental Science and Engineering at Fudan University.",
+      "Pengyu is an undergraduate student majoring in Environmental Science and Engineering at Fudan University.",
     email: "26300740003@m.fudan.edu.cn",
     image: "/images/profiles/Pengyu_Xing.jpg",
     joinedDate: "October 2026",

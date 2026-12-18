@@ -40,7 +40,7 @@ export const researchAreas: ResearchArea[] = [
     shortDescription:
       "We integrate metabolomics and informatics to chart how microbes chemically transform dietary compounds, drugs, and environmental exposures.",
     longDescription:
-      "Host and microbial enzymes transform dietary compounds, pharmaceuticals, and environmental pollutants into diverse downstream products that can reshape bioactivity, toxicity, and biological response. A single parent compound can give rise to dozens or hundreds of derivatized metabolites—most still uncatalogued. Mapping this chemical landscape is our foundation for studying mechanism, function, and health impact.",
+      "Host and microbial enzymes transform dietary compounds, pharmaceuticals, and environmental pollutants into diverse downstream products that can reshape bioactivity, toxicity, and biological response. A single parent compound can give rise to dozens or hundreds of transformed metabolites—most still uncataloged. Mapping this chemical landscape is our foundation for studying mechanism, function, and health impact.",
     relatedPublicationTitles: [
       "Navigating the conjugated metabolome",
       "Charting the undiscovered metabolome with synthetic multiplexing implicates ibuprofen-carnitine in myotoxicity"
