@@ -43,6 +43,7 @@ next-env.d.ts
 
 _random/
 _ideas/
+/DEPLOYMENT.md
 
 # Python bytecode (scripts/)
 __pycache__/

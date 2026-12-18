@@ -39,7 +39,7 @@ This repository is configured for GitHub Pages at:
 https://xing-lab.org/
 ```
 
-The GitHub Actions workflow in `.github/workflows/pages.yml` builds the static Next.js export (`out/`) and deploys to GitHub Pages (plus Cloudflare Pages automatically when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets are configured). For global + Mainland China edge delivery with Cloudflare Pages and Tencent EdgeOne Pages, see `DEPLOYMENT.md` and `edgeone.json`.
+The GitHub Actions workflow in `.github/workflows/pages.yml` builds the static Next.js export (`out/`) and deploys to GitHub Pages (plus Cloudflare Pages automatically when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets are configured). Edge caching headers for Cloudflare Pages and Tencent EdgeOne Pages are configured in `public/_headers` and `edgeone.json`.
 
 Every route in `pages/` (including the homepage and `404`) uses the Pages Router’s static export with `unstable_runtimeJS: false`, inline CSS, preloaded self-hosted fonts, Speculation Rules prefetching, and a lightweight offline-resilient Service Worker (`public/sw.js`). Shared header navigation and page interactions use native HTML and small inline browser scripts. If a page ever needs React event handlers or effects, remove that page’s `unstable_runtimeJS: false` setting and verify it in a production build.
 
